@@ -1,88 +1,32 @@
-import { useState, useEffect } from 'react'
-import { NavLink } from 'react-router-dom'
-import { FaBars, FaTimes } from 'react-icons/fa'
+import { Link, NavLink } from "react-router-dom";
+import "../index.css";
 
+const LOGO_GEAR = "M8.09 -1.60L13.14 -1.24L13.14 1.24L8.09 1.60A8.25 8.25 0 0 1 7.49 3.47L11.36 6.72L9.90 8.73L5.61 6.05A8.25 8.25 0 0 1 4.02 7.20L5.24 12.11L2.88 12.88L0.98 8.19A8.25 8.25 0 0 1 -0.98 8.19L-2.88 12.88L-5.24 12.11L-4.02 7.20A8.25 8.25 0 0 1 -5.61 6.05L-9.90 8.73L-11.36 6.72L-7.49 3.47A8.25 8.25 0 0 1 -8.09 1.60L-13.14 1.24L-13.14 -1.24L-8.09 -1.60A8.25 8.25 0 0 1 -7.49 -3.47L-11.36 -6.72L-9.90 -8.73L-5.61 -6.05A8.25 8.25 0 0 1 -4.02 -7.20L-5.24 -12.11L-2.88 -12.88L-0.98 -8.19A8.25 8.25 0 0 1 0.98 -8.19L2.88 -12.88L5.24 -12.11L4.02 -7.20A8.25 8.25 0 0 1 5.61 -6.05L9.90 -8.73L11.36 -6.72L7.49 -3.47A8.25 8.25 0 0 1 8.09 -1.60Z";
+
+const NAV = [
+  ["Home", "/"],
+  ["About us", "/about"],
+  ["Products", "/products"],
+  ["Contact", "/contact"],
+];
 export default function Navbar() {
-  const [menuOpen, setMenuOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
-
-  useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 50)
-    window.addEventListener('scroll', handleScroll)
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
-
-  const links = [
-    { to: '/', label: 'Home' },
-    { to: '/about', label: 'About Us' },
-    { to: '/products', label: 'Products' },
-    { to: '/contact', label: 'Contact' },
-  ]
-
   return (
-    <nav
-      className="navbar-industrial"
-      style={{ boxShadow: scrolled ? '0 4px 30px rgba(0,0,0,0.8)' : 'none' }}
-    >
-      <div className="container d-flex align-items-center justify-content-between">
-        {/* DESKTOP LINKS */}
-        <div className="d-none d-lg-flex align-items-center gap-2">
-          {links.map(l => (
-            <NavLink
-              key={l.to}
-              to={l.to}
-              end={l.to === '/'}
-              className={({ isActive }) =>
-                `nav-link-industrial ${isActive ? 'active' : ''}`
-              }
-            >
-              {l.label}
-            </NavLink>
+    <header className="nw nw-bar">
+      <div className="nw-wrap nw-bar-in">
+        <Link to="/" className="nw-mark">
+          <svg viewBox="-14 -14 28 28" width="26" height="26" aria-hidden="true">
+            <path d={LOGO_GEAR} fill="#BC0202" />
+            <circle r="3" fill="#ffffff" />
+          </svg>
+          <span>Naeem Engineering <span style={{ color: '#BC0202' }}>Works</span></span>
+        </Link>
+        <nav aria-label="Main">
+          {NAV.map(([label, to]) => (
+            <NavLink key={label} to={to} end={to === "/"}>{label}</NavLink>
           ))}
-          <NavLink to="/contact" className="btn-industrial ms-3" style={{ fontSize: '0.8rem', padding: '8px 24px' }}>
-            Get Quote
-          </NavLink>
-        </div>
-
-        {/* MOBILE TOGGLE */}
-        <button
-          className="navbar-toggler-industrial d-lg-none"
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-label="Toggle menu"
-        >
-          {menuOpen ? <FaTimes color="var(--red)" /> : <FaBars color="white" />}
-        </button>
+          <Link to="/contact" className="nw-btn nw-btn-solid nw-sm">Get a quote</Link>
+        </nav>
       </div>
-
-      {/* MOBILE MENU */}
-      {menuOpen && (
-        <div
-          style={{
-            background: 'var(--black-mid)',
-            borderTop: '1px solid var(--border)',
-            padding: '20px 0',
-          }}
-        >
-          <div className="container d-flex flex-column gap-2">
-            {links.map(l => (
-              <NavLink
-                key={l.to}
-                to={l.to}
-                end={l.to === '/'}
-                className={({ isActive }) =>
-                  `nav-link-industrial ${isActive ? 'active' : ''}`
-                }
-                onClick={() => setMenuOpen(false)}
-              >
-                {l.label}
-              </NavLink>
-            ))}
-            <NavLink to="/contact" className="btn-industrial mt-2 text-center" onClick={() => setMenuOpen(false)}>
-              Get Quote
-            </NavLink>
-          </div>
-        </div>
-      )}
-    </nav>
-  )
+    </header>
+  );
 }

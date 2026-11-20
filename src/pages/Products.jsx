@@ -217,7 +217,7 @@ function ProductCard({ p }) {
       {/* BADGE */}
       {p.tag && (
         <div className="product-badge" style={{
-          background: p.tag === 'Flagship' ? 'linear-gradient(135deg, #8B0000, var(--red))' : 'var(--red)',
+          background: p.tag === 'Flagship' ? 'linear-gradient(135deg, var(--red-dark), var(--red))' : 'var(--red)',
         }}>
           {p.tag}
         </div>

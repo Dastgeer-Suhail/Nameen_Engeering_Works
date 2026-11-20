@@ -70,7 +70,7 @@ ${form.message}`
 
               {submitted && (
                 <div style={{
-                  background: 'rgba(192,57,43,0.15)', border: '1px solid var(--red)',
+                  background: 'rgba(131, 0, 0, 0.25)', border: '1px solid var(--red)',
                   padding: '16px 20px', marginBottom: 24,
                   display: 'flex', alignItems: 'center', gap: 12, color: '#fff',
                 }}>
@@ -154,11 +154,13 @@ ${form.message}`
               {/* WhatsApp */}
               <a href="https://wa.me/923004387427" target="_blank" rel="noreferrer" style={{
                 display: 'flex', alignItems: 'center', gap: 12,
-                background: '#128C7E', border: 'none', padding: '14px 20px',
+                background: 'linear-gradient(135deg, var(--red), var(--red-dark))',
+                border: '1px solid var(--red)', padding: '14px 20px',
                 color: '#fff', textDecoration: 'none', marginBottom: 28,
                 fontFamily: 'Oswald, sans-serif', letterSpacing: '2px', fontSize: '0.9rem',
                 textTransform: 'uppercase',
                 clipPath: 'polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%)',
+                boxShadow: '0 0 15px rgba(188, 2, 2, 0.35)',
               }}>
                 <FaWhatsapp size={22} />
                 Chat on WhatsApp
@@ -174,7 +176,7 @@ ${form.message}`
       <section style={{ height: 300, background: 'var(--black)', position: 'relative', overflow: 'hidden', borderTop: '1px solid var(--border)' }}>
         <div style={{
           position: 'absolute', inset: 0,
-          backgroundImage: `linear-gradient(rgba(192,57,43,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(192,57,43,0.05) 1px, transparent 1px)`,
+          backgroundImage: `linear-gradient(rgba(188,2,2,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(188,2,2,0.06) 1px, transparent 1px)`,
           backgroundSize: '40px 40px',
         }} />
         <div style={{

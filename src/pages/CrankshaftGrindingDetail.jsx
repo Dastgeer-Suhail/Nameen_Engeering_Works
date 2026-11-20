@@ -25,7 +25,7 @@ export default function CrankshaftGrindingDetail() {
         <div className="container position-relative" style={{ zIndex: 2 }}>
           <div className="d-flex align-items-center gap-3 mb-3">
             <span className="section-badge">Crankshaft</span>
-            <span className="section-badge" style={{ background: 'linear-gradient(135deg, #8B0000, var(--red))', color: '#fff' }}>Flagship</span>
+            <span className="section-badge" style={{ background: 'linear-gradient(135deg, var(--red-dark), var(--red))', color: '#fff' }}>Flagship</span>
           </div>
           <h1 style={{ fontSize: 'clamp(2rem, 5vw, 3.2rem)', lineHeight: 1.1 }}>
             CRANKSHAFT <span style={{ color: 'var(--red)' }}>GRINDING</span> MACHINE
@@ -75,7 +75,7 @@ export default function CrankshaftGrindingDetail() {
                   />
                 </div>
                 <div style={{
-                  background: 'linear-gradient(90deg, #8B0000, var(--red-dark))',
+                  background: 'linear-gradient(90deg, var(--red), var(--red-dark))',
                   padding: '12px 20px',
                   display: 'flex',
                   justifyContent: 'space-between',
@@ -247,7 +247,8 @@ export default function CrankshaftGrindingDetail() {
                     display: 'inline-flex',
                     alignItems: 'center',
                     gap: 10,
-                    background: '#25D366',
+                    background: 'linear-gradient(135deg, var(--red), var(--red-dark))',
+                    border: '1px solid var(--red)',
                     color: '#fff',
                     padding: '12px 24px',
                     fontFamily: 'Rajdhani, sans-serif',
