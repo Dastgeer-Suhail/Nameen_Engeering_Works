@@ -66,89 +66,133 @@ const products = [
 
 export default function Products() {
   return (
-    <div className="products-page-container">
-      {/* ---------------- PAGE HERO ---------------- */}
+    <div className="products-page-wrapper">
+
+      {/* ── HERO ─────────────────────────────────────── */}
       <section className="products-hero-section">
-        <div className="container">
-          <div className="products-badge-offer">WHAT WE OFFER</div>
-          <h1 className="products-main-title">
-            Our <span className="products-title-red">Products</span>
-          </h1>
-          <p className="products-main-desc">
-            Precision-engineered automobile machines by Naeem Engineering Works, built to perform in the world's most demanding environments.
-          </p>
-          {/* <nav className="products-breadcrumb-nav" aria-label="Breadcrumb">
-            <Link to="/">HOME</Link>
-            <span className="products-breadcrumb-sep">›</span>
-            <span className="products-breadcrumb-curr">PRODUCTS</span>
-          </nav> */}
-          <div className="products-hero-divider-line" />
+        <div className="products-hero-stage">
+          {/* Background machine image */}
+          <div className="products-hero-bg">
+            <img
+              src="/images/products_background.png"
+              alt="Naeem Engineering Works precision machinery"
+              className="products-hero-img"
+            />
+            <div className="products-hero-overlay" />
+          </div>
+
+          {/* Foreground copy */}
+          <div className="products-hero-container">
+            <div className="products-hero-copy">
+              <span className="products-hero-badge">WHAT WE OFFER</span>
+              <h1 className="products-hero-title">
+                OUR <span className="products-hero-title-red">PRODUCTS</span>
+              </h1>
+              <div className="products-hero-divider" />
+              <div className="products-hero-desc">
+                <p className="products-hero-lead">
+                  Precision-engineered automobile machines by <strong>Naeem Engineering Works</strong>, built to perform in the world's most demanding environments.
+                </p>
+                <p className="products-hero-sub">
+                  From crankshaft grinders to hydraulic presses — every machine is manufactured to <strong>international standards</strong> with ISO-grade factory testing.
+                </p>
+              </div>
+              {/* <div className="products-hero-cta">
+                <Link to="/contact" className="products-btn-solid">Request a Quote</Link>
+                <a
+                  href="https://wa.me/923004387427"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="products-btn-outline"
+                >
+                  WhatsApp Us
+                </a>
+              </div> */}
+            </div>
+          </div>
         </div>
+
+        {/* Stats bar */}
+        {/* <div className="products-stats-bar">
+          <div className="products-stats-inner">
+            <div className="products-stat-item">
+              <div className="products-stat-value">5+</div>
+              <div className="products-stat-label">MACHINE CATEGORIES</div>
+            </div>
+            <div className="products-stat-item">
+              <div className="products-stat-value">ISO</div>
+              <div className="products-stat-label">CERTIFIED QUALITY</div>
+            </div>
+            <div className="products-stat-item">
+              <div className="products-stat-value">100+</div>
+              <div className="products-stat-label">MACHINES INSTALLED</div>
+            </div>
+            <div className="products-stat-item">
+              <div className="products-stat-value">24h</div>
+              <div className="products-stat-label">QUOTE TURNAROUND</div>
+            </div>
+          </div>
+        </div> */}
       </section>
 
-      {/* ---------------- PRODUCTS 3x2 GRID ---------------- */}
+      {/* ── PRODUCTS GRID ────────────────────────────── */}
       <section className="products-grid-section">
-        <div className="container">
-          <div className="row g-4">
+        <div className="products-grid-container">
+          {/* Section header */}
+          <div className="products-section-header">
+            <span className="products-section-badge">PRECISION MACHINERY</span>
+            <h2 className="products-section-title">
+              All <span className="products-section-title-red">Machines</span>
+            </h2>
+            <p className="products-section-lead">
+              Every machine is built to your specification and ships with full operator documentation, spare parts list, and on-site commissioning support.
+            </p>
+          </div>
+
+          <div className="products-cards-grid">
             {products.map((p) => (
-              <div key={p.id} className="col-lg-4 col-md-6 col-12">
-                <div className="product-card-wrap">
-                  {/* Top Graphic Header */}
-                  <div className="product-card-media">
-                    {/* <div className="product-card-slant-graphic" /> */}
-                    {/* <div className="product-card-outline-number">{p.number}</div> */}
+              <div key={p.id} className="product-card">
+                {/* Image area */}
+                <div className="product-card-media">
+                  <div className="product-card-img-container">
+                    <img
+                      src={p.originalImage || p.image}
+                      alt={p.title}
+                      onError={(e) => {
+                        if (p.originalImage && e.currentTarget.src !== p.originalImage) {
+                          e.currentTarget.src = p.originalImage
+                        }
+                      }}
+                    />
+                  </div>
+                  {/* Category badge overlaid on image */}
+                  <div className="product-card-cat-overlay">
+                    <span className="product-card-cat-dot" />
+                    <span>{p.category}</span>
+                  </div>
+                </div>
 
-                    {/* {p.badge && (
-                      <div className="product-card-badge-tag">{p.badge}</div>
-                    )} */}
+                {/* Info body */}
+                <div className="product-card-info">
+                  <h2 className="product-card-title">{p.title}</h2>
+                  <p className="product-card-desc">{p.desc}</p>
 
-                    <div className="product-card-img-container">
-                      <img
-                        src={p.originalImage || p.image}
-                        alt={p.title}
-                        onError={(e) => {
-                          if (p.originalImage && e.currentTarget.src !== p.originalImage) {
-                            e.currentTarget.src = p.originalImage
-                          }
-                        }}
-                      />
-                    </div>
+                  <div className="product-card-specs">
+                    {p.specs.map((spec, si) => (
+                      <span key={si} className="product-card-spec-pill">{spec}</span>
+                    ))}
                   </div>
 
-                  {/* Card Info Body */}
-                  <div className="product-card-info">
-                    <div className="product-card-cat-label">
-                      <span className="product-card-cat-bullet" />
-                      <span>{p.category}</span>
-                    </div>
-
-                    <h2 className="product-card-heading">{p.title}</h2>
-                    <p className="product-card-description">{p.desc}</p>
-
-                    <div className="product-card-specs-row">
-                      {p.specs.map((spec, si) => (
-                        <span key={si} className="product-card-spec-pill">
-                          {spec}
-                        </span>
-                      ))}
-                    </div>
-
-                    <div className="product-card-btn-row">
-                      <Link to="/contact" className="btn-card-quote">
-                        <span>Get a quote</span>
-                        <span className="btn-card-arrow-divider">→</span>
-                      </Link>
-
-                      {p.detailPath ? (
-                        <Link to={p.detailPath} className="btn-card-specs">
-                          View specs
-                        </Link>
-                      ) : (
-                        <Link to="/contact" className="btn-card-specs">
-                          View specs
-                        </Link>
-                      )}
-                    </div>
+                  <div className="product-card-actions">
+                    <Link to="/contact" className="product-btn-quote">
+                      <span>Get a Quote</span>
+                      <span className="product-btn-arrow">→</span>
+                    </Link>
+                    {p.detailPath ? (
+                      <Link to={p.detailPath} className="product-btn-specs">View Specs</Link>
+                    ) : (
+                      <Link to="/contact" className="product-btn-specs">View Specs</Link>
+                    )}
                   </div>
                 </div>
               </div>
@@ -157,33 +201,69 @@ export default function Products() {
         </div>
       </section>
 
-      {/* ---------------- BOTTOM CTA ---------------- */}
-      <section className="product-custom-cta-wrapper">
-        <div className="container">
-          <div className="d-flex flex-wrap align-items-center justify-content-between gap-4">
-            <div>
-              <h2 className="product-cta-heading">Can't find the machine you need?</h2>
-              <p className="product-cta-subheading">
-                We build to your specification. Get an itemized quote within 24 hours.
-              </p>
+      {/* ── BOTTOM CTA ───────────────────────────────── */}
+      <section className="products-cta-section">
+        <div className="products-cta-grid">
+          {/* Left text */}
+          <div className="products-cta-left">
+            <div className="products-cta-badge">
+              <span>CONSULT WITH AN ENGINEER</span>
             </div>
-            <div className="d-flex flex-wrap align-items-center gap-3">
-              <Link to="/contact" className="btn-custom-build-cta">
-                <span>Request a custom build</span>
-                <span className="btn-custom-arrow-divider">→</span>
-              </Link>
-              <a
-                href="https://wa.me/923004387427"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-whatsapp-outline-cta"
-              >
-                WhatsApp us
-              </a>
+            <h2 className="products-cta-title">
+              Can't find the<br />
+              <span className="products-cta-title-red">machine you need?</span>
+            </h2>
+            <p className="products-cta-desc">
+              We build to your exact specification. Our engineers review your requirement and send an itemized quote with delivery timelines within 24 hours.
+            </p>
+            <div className="products-cta-steps">
+              <div className="products-cta-step">
+                <div className="products-cta-step-num">01</div>
+                <div>
+                  <h3 className="products-cta-step-title">Send your requirement</h3>
+                  <p className="products-cta-step-text">Custom specs, engineered to your exact workpiece tolerances.</p>
+                </div>
+              </div>
+              <div className="products-cta-step">
+                <div className="products-cta-step-num">02</div>
+                <div>
+                  <h3 className="products-cta-step-title">Get an itemized quote in 24h</h3>
+                  <p className="products-cta-step-text">Clear pricing, delivery time and spare parts availability.</p>
+                </div>
+              </div>
+              <div className="products-cta-step">
+                <div className="products-cta-step-num">03</div>
+                <div>
+                  <h3 className="products-cta-step-title">Delivery and on-site setup</h3>
+                  <p className="products-cta-step-text">Installation and operator commissioning, ISO-grade factory testing.</p>
+                </div>
+              </div>
             </div>
           </div>
+
+          {/* Right machine showcase */}
+          {/* <div className="products-cta-right">
+            <div className="products-cta-card-scene">
+              <span className="products-cta-corner-bracket" aria-hidden="true" />
+              <div className="products-cta-red-backing" aria-hidden="true" />
+              <div className="products-cta-machine-card">
+                <div className="products-cta-img-wrap">
+                  <img
+                    src="/images/headreFacer.png"
+                    alt="Naeem Engineering Works precision machinery"
+                    className="products-cta-machine-img"
+                  />
+                  <div className="products-cta-img-caption">
+                    <span className="products-cta-caption-dot" />
+                    <span>NEW PRECISION AUTO MACHINERY</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div> */}
         </div>
       </section>
+
     </div>
   )
 }

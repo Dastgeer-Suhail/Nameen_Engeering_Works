@@ -1,4 +1,4 @@
-import { Link, useLocation } from "react-router-dom";
+import { Link } from "react-router-dom";
 import {
   FaPhone,
   FaMapMarkerAlt,
@@ -33,28 +33,6 @@ const MACHINERY_LINKS = [
 ];
 
 export default function Footer() {
-  const location = useLocation();
-  const isProducts = location.pathname === '/products';
-
-  if (isProducts) {
-    return (
-      <footer className="products-slim-footer">
-        <div className="container">
-          <div className="d-flex flex-wrap justify-content-between align-items-center gap-3">
-            <div>
-              © NAEEM ENGINEERING WORKS. 1991 - {YEAR}
-            </div>
-            <div className="d-flex gap-4">
-              <Link to="/">HOME</Link>
-              <Link to="/about">ABOUT US</Link>
-              <Link to="/contact">CONTACT</Link>
-            </div>
-          </div>
-        </div>
-      </footer>
-    );
-  }
-
   return (
     <footer className="footer-redesign">
       {/* Top Value / Accreditation strip */}
