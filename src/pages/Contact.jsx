@@ -1,198 +1,222 @@
 import { useState } from 'react'
-import { NavLink } from 'react-router-dom'
-import { FaMapMarkerAlt, FaPhone, FaEnvelope, FaClock, FaCheckCircle, FaWhatsapp } from 'react-icons/fa'
+import { FaMapMarkerAlt, FaPhoneAlt, FaEnvelope, FaClock, FaCheckCircle, FaWhatsapp, FaArrowRight } from 'react-icons/fa'
+import { ADDRESS, EMAIL, MAPS_URL, MAPS_EMBED_URL } from '../data/company'
+import './Contact.css'
+
+const WHATSAPP_NUMBER = '923004387427'
 
 const contactInfo = [
-  { icon: <FaMapMarkerAlt size={20} />, label: 'Address', value: 'Main Bund Road, Mozu Khokhar Village, Near Shad Bagh Underpass, Lahore, Pakistan' },
-  { icon: <FaPhone size={20} />, label: 'Phone', value: '+92 300 4387427, +92 306 4929258', href: 'tel:+923004387427' },
-  { icon: <FaEnvelope size={20} />, label: 'Email', value: 'info@new-industries.com', href: 'mailto:info@new-industries.com' },
-  { icon: <FaClock size={20} />, label: 'Working Hours', value: 'Mon–Sat: 8:00 AM – 6:00 PM' },
+  { Icon: FaMapMarkerAlt, label: 'Address', value: ADDRESS },
+  {
+    Icon: FaPhoneAlt,
+    label: 'Phone',
+    links: [
+      { value: '+92 300 4387427', href: 'tel:+923004387427' },
+      { value: '+92 306 4929258', href: 'tel:+923064929258' },
+    ],
+  },
+  { Icon: FaEnvelope, label: 'Email', links: [{ value: EMAIL, href: `mailto:${EMAIL}` }] },
+  { Icon: FaClock, label: 'Working Hours', value: 'Mon – Sat: 9:00 AM – 7:00 PM' },
 ]
 
+const SUBJECTS = ['Request for Quotation', 'Product Inquiry', 'Technical Support', 'General Inquiry']
+
+const EMPTY_FORM = { name: '', phone: '', company: '', subject: '', message: '' }
+
 export default function Contact() {
-  const [form, setForm] = useState({ name: '', email: '', phone: '', company: '', subject: '', message: '' })
+  const [form, setForm] = useState(EMPTY_FORM)
   const [submitted, setSubmitted] = useState(false)
 
-  const handleChange = e => setForm({ ...form, [e.target.name]: e.target.value })
+  const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value })
 
-  const handleSubmit = e => {
+  const handleSubmit = (e) => {
     e.preventDefault()
 
-    // Format the message for WhatsApp
-    const messageText = `*NEW — Website Contact Inquiry*
-*Name:* ${form.name}
-*Email:* ${form.email}
-*Phone:* ${form.phone || 'N/A'}
-*Company:* ${form.company || 'N/A'}
-*Subject:* ${form.subject}
+    // Open Gmail's compose window addressed to the factory, pre-filled with the form details.
+    // (The email is sent from whichever Gmail account the visitor is signed in to.)
+    // Only what the visitor entered — empty optional fields are left out.
+    const subject = form.subject
+    const body = [
+      form.message.trim(),
+      '',
+      `Name: ${form.name}`,
+      form.phone ? `Phone: ${form.phone}` : null,
+      form.company ? `Company: ${form.company}` : null,
+    ]
+      .filter((line) => line !== null)
+      .join('\n')
 
-*Message:*
-${form.message}`
-
-    // Encode text and create WhatsApp URL
-    const whatsappUrl = `https://wa.me/923004387427?text=${encodeURIComponent(messageText)}`
-
-    // Open in a new tab
-    window.open(whatsappUrl, '_blank', 'noopener,noreferrer')
+    const gmailUrl =
+      'https://mail.google.com/mail/?view=cm&fs=1' +
+      `&to=${encodeURIComponent(EMAIL)}` +
+      `&su=${encodeURIComponent(subject)}` +
+      `&body=${encodeURIComponent(body)}`
+    window.open(gmailUrl, '_blank', 'noopener,noreferrer')
 
     setSubmitted(true)
     setTimeout(() => setSubmitted(false), 5000)
-    setForm({ name: '', email: '', phone: '', company: '', subject: '', message: '' })
+    setForm(EMPTY_FORM)
   }
 
   return (
-    <>
-      {/* PAGE HERO */}
-      <section className="page-hero">
-        <div className="container position-relative" style={{ zIndex: 2 }}>
-          <p className="hero-label mb-2">Get In Touch</p>
-          <h1>CONTACT <span style={{ color: 'var(--red)' }}>NEW</span></h1>
-          <div className="red-divider" style={{ width: 80, marginTop: 16 }} />
-          <p style={{ color: 'var(--text-muted)', maxWidth: '520px', marginTop: 16, lineHeight: 1.8 }}>
-            Ready to start your next automobile project? The NEW engineering team is standing by to provide expert advice and project quotes.
-          </p>
-          <nav style={{ marginTop: 24, fontFamily: 'Rajdhani, sans-serif', fontSize: '0.8rem', letterSpacing: '2px', color: 'var(--text-muted)' }}>
-            <NavLink to="/" style={{ color: 'var(--red)', textDecoration: 'none' }}>HOME</NavLink>
-            <span style={{ margin: '0 10px' }}>›</span>
-            CONTACT
-          </nav>
+    <div className="ct-page">
+      {/* ── HERO ─────────────────────────────────────── */}
+      <section className="ct-hero">
+        <div className="ct-hero-bg" aria-hidden="true">
+          <img src="/images/products_background.png" alt="" className="ct-hero-img" />
+          <div className="ct-hero-overlay" />
+        </div>
+
+        <div className="ct-hero-container">
+         
+
+          <div className="ct-hero-copy">
+            <span className="ct-badge">Get In Touch</span>
+            <h1 className="ct-hero-title">
+              Contact <span className="ct-red">US</span>
+            </h1>
+            <div className="ct-hero-divider" />
+            <p className="ct-hero-desc">
+              Ready to start your next automobile project? The NEW engineering team is standing by to provide expert advice and project quotes.
+            </p>
+            <p className="ct-hero-sub">
+              Whether you need a custom crankshaft grinder, head refacer or a complete plant setup, our engineers review
+              your requirement and send an <strong>itemized quote within 24 hours</strong>.
+            </p>
+
+            {/* <ul className="ct-hero-facts">
+              <li>
+                <span className="ct-hero-fact-value">24h</span>
+                <span className="ct-hero-fact-label">Quote turnaround</span>
+              </li>
+              <li>
+                <span className="ct-hero-fact-value">Mon – Sat</span>
+                <span className="ct-hero-fact-label">9:00 AM – 7:00 PM</span>
+              </li>
+              <li>
+                <span className="ct-hero-fact-value">Lahore</span>
+                <span className="ct-hero-fact-label">Shad Bagh, Pakistan</span>
+              </li>
+            </ul> */}
+          </div>
         </div>
       </section>
 
-      {/* MAIN CONTACT SECTION */}
-      <section className="section-pad" style={{ background: 'var(--black-mid)' }}>
-        <div className="container">
-          <div className="row g-5">
-            {/* LEFT: FORM */}
-            <div className="col-lg-7">
-              <div className="section-badge mb-3">Send Us a Message</div>
-              <h2 className="section-title mb-4">GET A FREE <span className="red">QUOTE</span></h2>
+      {/* ── FORM + INFO ──────────────────────────────── */}
+      <section className="ct-main">
+        <div className="ct-main-grid">
+          {/* Form card */}
+          <div className="ct-form-card">
+            <span className="ct-section-badge">Send Us a Message</span>
+            <h2 className="ct-section-title">
+              Get a free <span className="ct-red">quote</span>
+            </h2>
 
-              {submitted && (
-                <div style={{
-                  background: 'rgba(131, 0, 0, 0.25)', border: '1px solid var(--red)',
-                  padding: '16px 20px', marginBottom: 24,
-                  display: 'flex', alignItems: 'center', gap: 12, color: '#fff',
-                }}>
-                  <FaCheckCircle color="var(--red)" />
-                  <span>Thank you! Your message has been sent. We'll respond within 24 hours.</span>
-                </div>
-              )}
-
-              <form onSubmit={handleSubmit}>
-                <div className="row g-3">
-                  <div className="col-md-6">
-                    <label className="form-label-industrial">Full Name *</label>
-                    <input name="name" value={form.name} onChange={handleChange} required
-                      className="form-industrial" placeholder="Enter Name" />
-                  </div>
-                  <div className="col-md-6">
-                    <label className="form-label-industrial">Email Address *</label>
-                    <input name="email" type="email" value={form.email} onChange={handleChange} required
-                      className="form-industrial" placeholder="Enter Email Address" />
-                  </div>
-                  <div className="col-md-6">
-                    <label className="form-label-industrial">Phone Number</label>
-                    <input name="phone" value={form.phone} onChange={handleChange}
-                      className="form-industrial" placeholder="Enter Contact Number" />
-                  </div>
-                  <div className="col-md-6">
-                    <label className="form-label-industrial">Company Name</label>
-                    <input name="company" value={form.company} onChange={handleChange}
-                      className="form-industrial" placeholder="Enter Company Name" />
-                  </div>
-                  <div className="col-12">
-                    <label className="form-label-industrial">Subject *</label>
-                    <select name="subject" value={form.subject} onChange={handleChange} required className="form-industrial">
-                      <option value="">— Select Subject —</option>
-                      <option>Request for Quotation</option>
-                      <option>Product Inquiry</option>
-                      <option>Technical Support</option>
-
-                      <option>General Inquiry</option>
-                    </select>
-                  </div>
-                  <div className="col-12">
-                    <label className="form-label-industrial">Message *</label>
-                    <textarea name="message" value={form.message} onChange={handleChange} required
-                      className="form-industrial" rows={5}
-                      placeholder="Enter Message..." />
-                  </div>
-                  <div className="col-12">
-                    <button type="submit" className="btn-industrial" style={{ width: '100%', textAlign: 'center', border: 'none' }}>
-                      Send Message →
-                    </button>
-                  </div>
-                </div>
-              </form>
-            </div>
-
-            {/* RIGHT: INFO */}
-            <div className="col-lg-5">
-              <div className="section-badge mb-3">Our Location</div>
-              <h2 className="section-title mb-4">REACH <span className="red">US</span></h2>
-
-              <div className="d-flex flex-column gap-3 mb-4">
-                {contactInfo.map((item, i) => (
-                  <div key={i} style={{
-                    background: 'var(--black-soft)', border: '1px solid var(--border)',
-                    padding: '16px 20px', display: 'flex', gap: 16, alignItems: 'flex-start',
-                  }}>
-                    <div style={{ color: 'var(--red)', marginTop: 2, flexShrink: 0 }}>{item.icon}</div>
-                    <div>
-                      <div style={{ fontFamily: 'Rajdhani, sans-serif', fontSize: '0.7rem', letterSpacing: '2px', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: 4 }}>{item.label}</div>
-                      {item.href ? (
-                        <a href={item.href} style={{ color: '#fff', fontSize: '0.9rem', textDecoration: 'none' }}>{item.value}</a>
-                      ) : (
-                        <div style={{ color: '#fff', fontSize: '0.9rem' }}>{item.value}</div>
-                      )}
-                    </div>
-                  </div>
-                ))}
+            {submitted && (
+              <div className="ct-success" role="status">
+                <FaCheckCircle />
+                <span>Thank you! Your message is ready in Gmail — just press Send. We'll respond within 24 hours.</span>
               </div>
+            )}
 
-              {/* WhatsApp */}
-              <a href="https://wa.me/923004387427" target="_blank" rel="noreferrer" style={{
-                display: 'flex', alignItems: 'center', gap: 12,
-                background: 'linear-gradient(135deg, var(--red), var(--red-dark))',
-                border: '1px solid var(--red)', padding: '14px 20px',
-                color: '#fff', textDecoration: 'none', marginBottom: 28,
-                fontFamily: 'Oswald, sans-serif', letterSpacing: '2px', fontSize: '0.9rem',
-                textTransform: 'uppercase',
-                clipPath: 'polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%)',
-                boxShadow: '0 0 15px rgba(188, 2, 2, 0.35)',
-              }}>
-                <FaWhatsapp size={22} />
-                Chat on WhatsApp
-              </a>
-
-
-            </div>
+            <form onSubmit={handleSubmit} className="ct-form">
+              <div className="ct-field">
+                <label htmlFor="ct-name">Full Name *</label>
+                <input id="ct-name" name="name" value={form.name} onChange={handleChange} required placeholder="Enter Name" />
+              </div>
+              <div className="ct-field">
+                <label htmlFor="ct-phone">Phone Number</label>
+                <input id="ct-phone" name="phone" type="tel" value={form.phone} onChange={handleChange} placeholder="Enter Contact Number" />
+              </div>
+              <div className="ct-field">
+                <label htmlFor="ct-company">Company Name</label>
+                <input id="ct-company" name="company" value={form.company} onChange={handleChange} placeholder="Enter Company Name" />
+              </div>
+              <div className="ct-field">
+                <label htmlFor="ct-subject">Subject *</label>
+                <select id="ct-subject" name="subject" value={form.subject} onChange={handleChange} required>
+                  <option value="">— Select Subject —</option>
+                  {SUBJECTS.map((s) => <option key={s}>{s}</option>)}
+                </select>
+              </div>
+              <div className="ct-field ct-field--full">
+                <label htmlFor="ct-message">Message *</label>
+                <textarea id="ct-message" name="message" value={form.message} onChange={handleChange} required rows={5} placeholder="Enter Message..." />
+              </div>
+              <div className="ct-field--full">
+                <button type="submit" className="ct-submit">
+                  Send Message <FaArrowRight />
+                </button>
+              </div>
+            </form>
           </div>
+
+          {/* Info column */}
+          <aside className="ct-info">
+            <span className="ct-section-badge">Our Location</span>
+            <h2 className="ct-section-title">
+              Reach <span className="ct-red">us</span>
+            </h2>
+
+            <ul className="ct-info-list">
+              {contactInfo.map(({ Icon, label, value, links }) => (
+                <li key={label} className="ct-info-item">
+                  <span className="ct-info-icon"><Icon /></span>
+                  <div>
+                    <span className="ct-info-label">{label}</span>
+                    {links
+                      ? links.map((l) => (
+                          <a key={l.href} href={l.href} className="ct-info-value ct-info-link">{l.value}</a>
+                        ))
+                      : <span className="ct-info-value">{value}</span>}
+                  </div>
+                </li>
+              ))}
+            </ul>
+
+            <a
+              href={`https://wa.me/${WHATSAPP_NUMBER}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="ct-whatsapp"
+            >
+              <FaWhatsapp />
+              Chat on WhatsApp
+            </a>
+          </aside>
         </div>
       </section>
 
-      {/* MAP PLACEHOLDER */}
-      <section style={{ height: 300, background: 'var(--black)', position: 'relative', overflow: 'hidden', borderTop: '1px solid var(--border)' }}>
-        <div style={{
-          position: 'absolute', inset: 0,
-          backgroundImage: `linear-gradient(rgba(188,2,2,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(188,2,2,0.06) 1px, transparent 1px)`,
-          backgroundSize: '40px 40px',
-        }} />
-        <div style={{
-          position: 'absolute', inset: 0,
-          display: 'flex', flexDirection: 'column',
-          alignItems: 'center', justifyContent: 'center', gap: 12,
-        }}>
-          <FaMapMarkerAlt size={48} color="var(--red)" />
-          <div style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.2rem', letterSpacing: '3px', color: '#fff', textTransform: 'uppercase' }}>
-            Near Shad Bagh Underpass, Lahore, Pakistan
+      {/* ── MAP BANNER ───────────────────────────────── */}
+      <section className="ct-map">
+        {/* Live Google Map in the background */}
+        <div className="ct-map-bg">
+          <iframe
+            src={MAPS_EMBED_URL}
+            title="Naeem Engineering Works location on Google Maps"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            tabIndex={-1}
+          />
+        </div>
+        <div className="ct-map-shade" aria-hidden="true" />
+
+        <div className="ct-map-inner">
+          <div className="ct-map-card">
+            <span className="ct-map-pin"><FaMapMarkerAlt /></span>
+            <span className="ct-map-label">Visit our factory</span>
+            <p className="ct-map-text">{ADDRESS}</p>
+            <a
+              href={MAPS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="ct-map-btn"
+            >
+              Open in Google Maps
+            </a>
           </div>
-          <a href="https://google.com/maps/place/Naeem+engineering+works" target="_blank" rel="noreferrer" className="btn-outline-industrial" style={{ fontSize: '0.75rem', padding: '8px 24px' }}>
-            Open in Google Maps
-          </a>
         </div>
       </section>
-    </>
+    </div>
   )
 }

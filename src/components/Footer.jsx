@@ -1,183 +1,132 @@
 import { Link } from "react-router-dom";
 import {
-  FaPhone,
+  FaPhoneAlt,
   FaMapMarkerAlt,
   FaEnvelope,
-  FaClock,
   FaWhatsapp,
   FaFacebookF,
   FaLinkedinIn,
   FaYoutube,
-  FaArrowRight,
-  FaShieldAlt,
+  FaCogs,
+  FaClock,
+  FaHeadset,
 } from "react-icons/fa";
-import "../index.css";
+import { ADDRESS, EMAIL } from "../data/company";
+import "./Footer.css";
 
 const YEAR = new Date().getFullYear();
 
-const QUICK_LINKS = [
-  { label: "Home", to: "/" },
-  { label: "About Us", to: "/about" },
-  { label: "All Machinery", to: "/products" },
-  { label: "ISO Quality Standards", to: "/about" },
-  { label: "Request a Quote", to: "/contact" },
-  { label: "Contact Factory", to: "/contact" },
+const MACHINERY_LINKS = [
+  { label: "Crankshaft Grinder", to: "/products/crankshaft-grinding" },
+  { label: "Head Refacer", to: "/products/head-refacer" },
+  { label: "Hydraulic Honing", to: "/products/hydraulic-honing" },
+  { label: "Rod Boring", to: "/products/rod-boring" },
+  { label: "Hydraulic Press", to: "/products/hydraulic-press" },
 ];
 
-const MACHINERY_LINKS = [
-  { label: "Crankshaft Grinding Machine", to: "/products/crankshaft-grinding" },
-  { label: "Head Refacer & Surface Grinder", to: "/products/head-refacer" },
-  { label: "Hydraulic Honing Machine", to: "/products/hydraulic-honing" },
-  { label: "Connecting Rod & Cylinder Boring", to: "/products/rod-boring" },
-  { label: "Heavy Duty Hydraulic Press", to: "/products/hydraulic-press" },
+const SOCIALS = [
+  { label: "WhatsApp", href: "https://wa.me/923004387427", Icon: FaWhatsapp, brand: "wa" },
+  { label: "Facebook", href: "#", Icon: FaFacebookF, brand: "fb" },
+  { label: "LinkedIn", href: "#", Icon: FaLinkedinIn, brand: "in" },
+  { label: "YouTube", href: "#", Icon: FaYoutube, brand: "yt" },
 ];
+
+function LinkList({ items }) {
+  return (
+    <ul className="ft-links">
+      {items.map((item) => (
+        <li key={item.label}>
+          <Link to={item.to} className="ft-link">{item.label}</Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export default function Footer() {
   return (
-    <footer className="footer-redesign">
-      {/* Top Value / Accreditation strip */}
-      {/* <div className="footer-top-strip">
-        <div className="footer-container footer-strip-inner">
-          <div className="footer-strip-item">
-            <span className="footer-strip-icon">⚙️</span>
-            <div>
-              <strong>Heavy Duty Machinery</strong>
-              <span>Custom-built for maximum industrial output</span>
-            </div>
-          </div>
-          <div className="footer-strip-item">
-            <span className="footer-strip-icon"><FaShieldAlt /></span>
-            <div>
-              <strong>ISO Certified Quality</strong>
-              <span>Rigorous precision testing & durability</span>
-            </div>
-          </div>
-          <div className="footer-strip-item">
-            <span className="footer-strip-icon">🌍</span>
-            <div>
-              <strong>Delivering Worldwide</strong>
-              <span>100+ projects completed across 15+ countries</span>
-            </div>
-          </div>
-        </div>
-      </div> */}
-
-      {/* Main Footer Content */}
-      <div className="footer-main">
-        <div className="footer-container footer-grid">
-          {/* Brand Info */}
-          <div className="footer-col footer-col-brand">
-            <Link to="/" className="footer-brand">
+    <footer className="ft">
+      <div className="ft-wrap">
+        <div className="ft-grid">
+          {/* Brand */}
+          <div className="ft-brand-col">
+            <Link to="/" className="ft-brand">
               <img
                 src="/images/updatedLogo.png"
                 alt="Naeem Engineering Works Logo"
-                className="footer-logo-img"
+                className="ft-logo"
               />
-              <span className="footer-brand-name">
-                Naeem Engineering <span className="footer-red">Works</span>
+              <span className="ft-brand-name">
+                Naeem Engineering Works
               </span>
             </Link>
-            <p className="footer-brand-desc">
-              Premier industrial equipment manufacturer and automobile solutions provider since 2000.
-              Specializing in precision crankshaft grinders, cylinder boring, head refacers, and turnkey plant installations.
+            <p className="ft-brand-desc">
+              Precision automobile machinery and plant installations since 2000.
             </p>
-            <div className="footer-socials">
-              <a
-                href="https://wa.me/923004387427"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="footer-social-btn footer-wa-btn"
-                aria-label="WhatsApp"
-              >
-                <FaWhatsapp />
-              </a>
-              <a href="#" className="footer-social-btn" aria-label="Facebook">
-                <FaFacebookF />
-              </a>
-              <a href="#" className="footer-social-btn" aria-label="LinkedIn">
-                <FaLinkedinIn />
-              </a>
-              <a href="#" className="footer-social-btn" aria-label="YouTube">
-                <FaYoutube />
-              </a>
+            <div className="ft-socials">
+              {SOCIALS.map(({ label, href, Icon, brand }) => (
+                <a
+                  key={label}
+                  href={href}
+                  className={`ft-social ft-social--${brand}`}
+                  aria-label={label}
+                  {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                >
+                  <Icon />
+                </a>
+              ))}
             </div>
           </div>
 
           {/* Machinery */}
-          <div className="footer-col">
-            <h4 className="footer-heading">Precision Machinery</h4>
-            <ul className="footer-links">
-              {MACHINERY_LINKS.map((item) => (
-                <li key={item.label}>
-                  <Link to={item.to} className="footer-link">
-                    <FaArrowRight className="footer-link-arrow" />
-                    <span>{item.label}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <nav className="ft-col" aria-label="Machinery">
+            <h4 className="ft-heading"><span className="ft-heading-icon"><FaCogs /></span>Machinery</h4>
+            <LinkList items={MACHINERY_LINKS} />
+          </nav>
 
-          {/* Quick Links */}
-          <div className="footer-col">
-            <h4 className="footer-heading">Quick Links</h4>
-            <ul className="footer-links">
-              {QUICK_LINKS.map((item) => (
-                <li key={item.label}>
-                  <Link to={item.to} className="footer-link">
-                    <FaArrowRight className="footer-link-arrow" />
-                    <span>{item.label}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Contact Details */}
-          <div className="footer-col footer-col-contact">
-            <h4 className="footer-heading">Factory & Office</h4>
-            <ul className="footer-contact-list">
+          {/* Working hours */}
+          <div className="ft-col">
+            <h4 className="ft-heading"><span className="ft-heading-icon"><FaClock /></span>Working Hours</h4>
+            <ul className="ft-hours">
               <li>
-                <FaMapMarkerAlt className="footer-contact-icon" />
-                <address className="footer-address">
-                  Main Bund Road, Mozu Khokhar Village, Near Shad Bagh Underpass, Lahore, Pakistan
-                </address>
+                <span>Mon – Sat</span>
+                <span className="ft-hours-time">9:00 AM – 7:00 PM</span>
               </li>
               <li>
-                <FaPhone className="footer-contact-icon" />
-                <div className="footer-contact-phones">
-                  <a href="tel:+923004387427">+92 300 4387427</a>
-                  <a href="tel:+923064929258">+92 306 4929258</a>
+                <span>Sunday</span>
+                <span className="ft-hours-closed">Closed</span>
+              </li>
+            </ul>          </div>
+
+          {/* Contact */}
+          <div className="ft-col">
+            <h4 className="ft-heading"><span className="ft-heading-icon"><FaHeadset /></span>Contact</h4>
+            <ul className="ft-contact">
+              <li>
+                <span className="ft-contact-icon"><FaPhoneAlt /></span>
+                <div className="ft-contact-phones">
+                  <span>+92 300 4387427</span>
+                  <span>+92 306 4929258</span>
                 </div>
               </li>
               <li>
-                <FaEnvelope className="footer-contact-icon" />
-                <a href="mailto:info@naeemengineering.com" className="footer-email">
-                  info@naeemengineering.com
-                </a>
+                <span className="ft-contact-icon"><FaEnvelope /></span>
+                <span>{EMAIL}</span>
               </li>
               <li>
-                <FaClock className="footer-contact-icon" />
-                <span className="footer-hours">Mon – Sat: 9:00 AM – 7:00 PM</span>
+                <span className="ft-contact-icon"><FaMapMarkerAlt /></span>
+                <span>{ADDRESS}</span>
               </li>
             </ul>
           </div>
         </div>
       </div>
 
-      {/* Bottom Bar */}
-      <div className="footer-bottom">
-        <div className="footer-container footer-bottom-inner">
-          <p className="footer-copyright">
-            © {YEAR} Naeem Engineering Works (Pvt) Ltd. All rights reserved.
-          </p>
-          <div className="footer-tagline">
-            <span>Est. 2000</span>
-            <span className="footer-tag-dot">•</span>
-            <span>ISO Certified</span>
-            <span className="footer-tag-dot">•</span>
-            <span className="footer-red-text">Precision. Power. Performance.</span>
-          </div>
+      {/* Bottom bar */}
+      <div className="ft-bottom">
+        <div className="ft-wrap ft-bottom-in">
+          <p className="ft-copy">© {YEAR} Naeem Engineering Works. All rights reserved.</p>
+          <p className="ft-tagline">Precision. Power. Performance.</p>
         </div>
       </div>
     </footer>

@@ -3,6 +3,18 @@ import './Products.css'
 
 const products = [
   {
+    id: 5,
+    number: '05',
+    badge: 'FLAGSHIP',
+    category: 'CRANKSHAFT',
+    title: 'Crankshaft Grinder',
+    desc: 'Heavy-duty crankshaft grinding machine for precise grinding of crankshaft journals, pins, and bearing surfaces in automotive engines.',
+    specs: ['WIDE BED DESIGN', 'PLC CONTROL'],
+    image: '/images/crankshaft-cutout.png',
+    originalImage: '/images/grinderNewMachine.png',
+    detailPath: '/products/crankshaft-grinding',
+  },
+  {
     id: 1,
     number: '01',
     badge: 'BEST SELLER',
@@ -35,7 +47,7 @@ const products = [
     desc: 'Heavy duty H-frame hydraulic press for metal forming, bearing pressing, and straightening operations. Fitted with precision pressure gauge and adjustable ram.',
     specs: ['H-FRAME STRUCTURE', 'PRESSURE GAUGE'],
     image: '/images/hydraulic-press-cutout.png',
-    originalImage: '/images/press.png',
+    originalImage: '/images/hydrolic_press.png',
     detailPath: '/products/hydraulic-press',
   },
   {
@@ -50,18 +62,12 @@ const products = [
     originalImage: '/images/rod_boring.png',
     detailPath: '/products/rod-boring',
   },
-  {
-    id: 5,
-    number: '05',
-    badge: 'FLAGSHIP',
-    category: 'CRANKSHAFT',
-    title: 'Crankshaft Grinder',
-    desc: 'Heavy-duty crankshaft grinding machine for precise grinding of crankshaft journals, pins, and bearing surfaces in automotive engines.',
-    specs: ['WIDE BED DESIGN', 'PLC CONTROL'],
-    image: '/images/crankshaft-cutout.png',
-    originalImage: '/images/grinderNewMachine.png',
-    detailPath: '/products/crankshaft-grinding',
-  },
+]
+
+const CTA_STEPS = [
+  { num: '01', title: 'Send your requirement', text: 'Custom specs, engineered to your exact workpiece tolerances.' },
+  { num: '02', title: 'Get an itemized quote in 24h', text: 'Clear pricing, delivery time and spare parts availability.' },
+  { num: '03', title: 'Delivery and on-site setup', text: 'Installation and operator commissioning, ISO-grade factory testing.' },
 ]
 
 export default function Products() {
@@ -74,7 +80,7 @@ export default function Products() {
           {/* Background machine image */}
           <div className="products-hero-bg">
             <img
-              src="/images/products_background.png"
+              src="/images/pro_back.png"
               alt="Naeem Engineering Works precision machinery"
               className="products-hero-img"
             />
@@ -204,7 +210,7 @@ export default function Products() {
       {/* ── BOTTOM CTA ───────────────────────────────── */}
       <section className="products-cta-section">
         <div className="products-cta-grid">
-          {/* Left text */}
+          {/* Left: pitch + actions */}
           <div className="products-cta-left">
             <div className="products-cta-badge">
               <span>CONSULT WITH AN ENGINEER</span>
@@ -216,51 +222,34 @@ export default function Products() {
             <p className="products-cta-desc">
               We build to your exact specification. Our engineers review your requirement and send an itemized quote with delivery timelines within 24 hours.
             </p>
-            <div className="products-cta-steps">
-              <div className="products-cta-step">
-                <div className="products-cta-step-num">01</div>
-                <div>
-                  <h3 className="products-cta-step-title">Send your requirement</h3>
-                  <p className="products-cta-step-text">Custom specs, engineered to your exact workpiece tolerances.</p>
-                </div>
-              </div>
-              <div className="products-cta-step">
-                <div className="products-cta-step-num">02</div>
-                <div>
-                  <h3 className="products-cta-step-title">Get an itemized quote in 24h</h3>
-                  <p className="products-cta-step-text">Clear pricing, delivery time and spare parts availability.</p>
-                </div>
-              </div>
-              <div className="products-cta-step">
-                <div className="products-cta-step-num">03</div>
-                <div>
-                  <h3 className="products-cta-step-title">Delivery and on-site setup</h3>
-                  <p className="products-cta-step-text">Installation and operator commissioning, ISO-grade factory testing.</p>
-                </div>
-              </div>
+            <div className="products-cta-actions">
+              <Link to="/contact" className="products-btn-solid">Request a Quote</Link>
+              <a
+                href="https://wa.me/923004387427"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="products-btn-outline"
+              >
+                WhatsApp Us
+              </a>
             </div>
           </div>
 
-          {/* Right machine showcase */}
-          {/* <div className="products-cta-right">
-            <div className="products-cta-card-scene">
-              <span className="products-cta-corner-bracket" aria-hidden="true" />
-              <div className="products-cta-red-backing" aria-hidden="true" />
-              <div className="products-cta-machine-card">
-                <div className="products-cta-img-wrap">
-                  <img
-                    src="/images/headreFacer.png"
-                    alt="Naeem Engineering Works precision machinery"
-                    className="products-cta-machine-img"
-                  />
-                  <div className="products-cta-img-caption">
-                    <span className="products-cta-caption-dot" />
-                    <span>NEW PRECISION AUTO MACHINERY</span>
+          {/* Right: how it works */}
+          <div className="products-cta-right">
+            <p className="products-cta-steps-label">How it works</p>
+            <ol className="products-cta-steps">
+              {CTA_STEPS.map((step) => (
+                <li key={step.num} className="products-cta-step">
+                  <span className="products-cta-step-num">{step.num}</span>
+                  <div>
+                    <h3 className="products-cta-step-title">{step.title}</h3>
+                    <p className="products-cta-step-text">{step.text}</p>
                   </div>
-                </div>
-              </div>
-            </div>
-          </div> */}
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
       </section>
 

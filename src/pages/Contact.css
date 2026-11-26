@@ -1,0 +1,605 @@
+/* ==========================================================================
+   CONTACT PAGE — matches Products / product detail design language
+   ========================================================================== */
+
+.ct-page {
+  background: #000000;
+  color: #ffffff;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+.ct-red {
+  color: #E31B23;
+}
+
+/* ── HERO ─────────────────────────────────────────────────────────────────── */
+.ct-hero {
+  position: relative;
+  overflow: hidden;
+  background: #000000;
+}
+
+.ct-hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.ct-hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Same framing as the Products banner: keep floor line + red stripes in view */
+  object-position: center 70%;
+  display: block;
+}
+
+.ct-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.96) 0%,
+    rgba(0, 0, 0, 0.88) 40%,
+    rgba(0, 0, 0, 0.5) 65%,
+    rgba(0, 0, 0, 0.3) 100%
+  );
+}
+
+.ct-hero-container {
+  position: relative;
+  z-index: 2;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 60px 32px;
+  /* Scale with width like the Products banner so the 16:9 image isn't over-cropped */
+  min-height: clamp(460px, 44vw, 680px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.ct-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.ct-breadcrumb a {
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.ct-breadcrumb a:hover {
+  color: #E31B23;
+}
+
+.ct-breadcrumb-current {
+  color: #E31B23;
+}
+
+.ct-hero-copy {
+  max-width: 560px;
+}
+
+.ct-badge {
+  display: inline-block;
+  background: #E31B23;
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 3px;
+  margin-bottom: 18px;
+  box-shadow: 0 2px 10px rgba(227, 27, 35, 0.35);
+}
+
+.ct-hero-title {
+  font-size: clamp(2.4rem, 5vw, 3.8rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  color: #ffffff;
+  margin: 0;
+}
+
+.ct-hero-title .ct-red {
+  text-shadow: 0 0 28px rgba(227, 27, 35, 0.35);
+}
+
+.ct-hero-divider {
+  width: 48px;
+  height: 3px;
+  background: #E31B23;
+  border-radius: 2px;
+  margin: 18px 0 20px;
+}
+
+.ct-hero-desc {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.85);
+  margin: 0 0 12px;
+}
+
+.ct-hero-sub {
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.68);
+  margin: 0;
+}
+
+.ct-hero-sub strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* Quick facts row */
+.ct-hero-facts {
+  list-style: none;
+  margin: 32px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+}
+
+.ct-hero-facts li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0 28px;
+  border-left: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.ct-hero-facts li:first-child {
+  padding-left: 0;
+  border-left: none;
+}
+
+.ct-hero-fact-value {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #E31B23;
+  line-height: 1.1;
+}
+
+.ct-hero-fact-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* ── MAIN (form + info) ───────────────────────────────────────────────────── */
+.ct-main {
+  background: #F8F8F5;
+  color: #111111;
+  border-top: 1px solid #ECECE8;
+  padding: 72px 0 80px;
+}
+
+.ct-main-grid {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 32px;
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.ct-section-badge {
+  display: inline-block;
+  background: #E31B23;
+  color: #ffffff;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 3px;
+  margin-bottom: 14px;
+}
+
+.ct-section-title {
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: #111111;
+  margin: 0 0 28px;
+}
+
+/* Form card */
+.ct-form-card {
+  background: #ffffff;
+  border: 1px solid #E8E8E4;
+  border-top: 3px solid #BC0202;
+  padding: 40px;
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.05);
+}
+
+.ct-success {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(188, 2, 2, 0.06);
+  border: 1px solid rgba(188, 2, 2, 0.3);
+  border-left: 3px solid #BC0202;
+  color: #111111;
+  font-size: 0.9rem;
+  padding: 14px 18px;
+  margin-bottom: 24px;
+}
+
+.ct-success svg {
+  color: #BC0202;
+  flex-shrink: 0;
+}
+
+.ct-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.ct-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ct-field--full {
+  grid-column: 1 / -1;
+}
+
+.ct-field label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.ct-field input,
+.ct-field select,
+.ct-field textarea {
+  width: 100%;
+  font-family: inherit;
+  font-size: 0.92rem;
+  color: #111111;
+  background: #FAFAF8;
+  border: 1px solid #E2E2DD;
+  border-radius: 4px;
+  padding: 12px 14px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.ct-field textarea {
+  resize: vertical;
+  min-height: 130px;
+}
+
+.ct-field input::placeholder,
+.ct-field textarea::placeholder {
+  color: rgba(0, 0, 0, 0.35);
+}
+
+.ct-field input:focus,
+.ct-field select:focus,
+.ct-field textarea:focus {
+  background: #ffffff;
+  border-color: #BC0202;
+  box-shadow: 0 0 0 3px rgba(188, 2, 2, 0.12);
+}
+
+.ct-submit {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #BC0202;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  border: none;
+  border-radius: 4px;
+  padding: 14px 24px;
+  cursor: pointer;
+  transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.ct-submit svg {
+  font-size: 0.8rem;
+  transition: transform 0.2s ease;
+}
+
+.ct-submit:hover {
+  background: #9c0000;
+  box-shadow: 0 0 18px rgba(188, 2, 2, 0.4);
+  transform: translateY(-2px);
+}
+
+.ct-submit:hover svg {
+  transform: translateX(3px);
+}
+
+/* Info column */
+.ct-info {
+  padding-top: 8px;
+}
+
+.ct-info-list {
+  list-style: none;
+  margin: 0 0 20px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ct-info-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  background: #ffffff;
+  border: 1px solid #E8E8E4;
+  padding: 18px 20px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ct-info-item:hover {
+  border-color: rgba(188, 2, 2, 0.35);
+  box-shadow: 0 6px 18px rgba(188, 2, 2, 0.08);
+}
+
+.ct-info-icon {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 6px;
+  background: rgba(188, 2, 2, 0.08);
+  color: #BC0202;
+  font-size: 0.95rem;
+}
+
+.ct-info-label {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: rgba(0, 0, 0, 0.45);
+  margin-bottom: 4px;
+}
+
+.ct-info-value {
+  display: block;
+  font-size: 0.93rem;
+  line-height: 1.55;
+  color: #111111;
+}
+
+.ct-info-link {
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.ct-info-link:hover {
+  color: #BC0202;
+}
+
+.ct-whatsapp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #25D366;
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  padding: 14px 20px;
+  border-radius: 4px;
+  text-decoration: none;
+  transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.ct-whatsapp svg {
+  font-size: 1.25rem;
+}
+
+.ct-whatsapp:hover {
+  background: #1ebe5b;
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(37, 211, 102, 0.4);
+  transform: translateY(-2px);
+}
+
+/* ── MAP SECTION (live Google Map background) ─────────────────────────────── */
+.ct-map {
+  position: relative;
+  height: 460px;
+  background: #ffffff;
+  border-top: 1px solid #ECECE8;
+  overflow: hidden;
+}
+
+/* The iframe is 150% wide so the pin (always centred in the map)
+   sits at ~75% across — to the right of the info card. */
+.ct-map-bg {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 150%;
+}
+
+.ct-map-bg iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  pointer-events: none; /* background only — use the button to open Maps */
+}
+
+.ct-map-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  /* Light white wash on the left so the card reads cleanly over the map */
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(255, 255, 255, 0.85) 30%,
+    rgba(255, 255, 255, 0.4) 50%,
+    rgba(255, 255, 255, 0) 65%
+  );
+  pointer-events: none;
+}
+
+.ct-map-inner {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+}
+
+.ct-map-card {
+  max-width: 420px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.ct-map-pin {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #BC0202;
+  color: #ffffff;
+  font-size: 1.2rem;
+  box-shadow: 0 0 0 8px rgba(188, 2, 2, 0.15), 0 0 24px rgba(188, 2, 2, 0.45);
+  margin-bottom: 6px;
+}
+
+.ct-map-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #E31B23;
+}
+
+.ct-map-text {
+  margin: 0 0 8px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #111111;
+  text-shadow: 0 0 12px rgba(255, 255, 255, 0.9);
+}
+
+.ct-map-btn {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: #BC0202;
+  padding: 11px 22px;
+  border-radius: 4px;
+  text-decoration: none;
+  transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.ct-map-btn:hover {
+  background: #9c0000;
+  color: #ffffff;
+  box-shadow: 0 0 18px rgba(188, 2, 2, 0.45);
+  transform: translateY(-2px);
+}
+
+/* ── RESPONSIVE ───────────────────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .ct-main-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .ct-hero-container {
+    padding: 44px 20px 48px;
+    min-height: auto;
+  }
+  .ct-hero-overlay {
+    background: rgba(0, 0, 0, 0.82);
+  }
+  .ct-hero-facts {
+    gap: 16px 0;
+  }
+  .ct-hero-facts li {
+    padding: 0 18px;
+  }
+  .ct-main {
+    padding: 48px 0 56px;
+  }
+  .ct-main-grid {
+    padding: 0 20px;
+  }
+  .ct-form-card {
+    padding: 28px 20px;
+  }
+  .ct-form {
+    grid-template-columns: 1fr;
+  }
+  .ct-map {
+    height: 520px;
+  }
+  .ct-map-bg {
+    width: 100%;
+  }
+  .ct-map-shade {
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0) 30%,
+      rgba(255, 255, 255, 0.9) 60%,
+      rgba(255, 255, 255, 0.97) 100%
+    );
+  }
+  .ct-map-inner {
+    padding: 0 20px 20px;
+    align-items: flex-end;
+  }
+  .ct-map-card {
+    max-width: none;
+    width: 100%;
+  }
+}
