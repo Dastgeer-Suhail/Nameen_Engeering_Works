@@ -527,9 +527,10 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: rgba(188, 2, 2, 0.12);
-  border: 1px solid rgba(188, 2, 2, 0.35);
-  color: #BC0202;
+  /* Solid red like the site's other badges — the old dark-red-on-black was nearly invisible */
+  background: #E31B23;
+  border: 1px solid #E31B23;
+  color: #ffffff;
   font-family: 'Inter', system-ui, sans-serif;
   font-size: 0.65rem;
   font-weight: 700;

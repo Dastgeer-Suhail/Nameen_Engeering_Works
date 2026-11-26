@@ -524,6 +524,8 @@ label.form-label-industrial {
   cursor: pointer;
   margin-left: auto;
   padding: 4px;
+  min-width: 28px;
+  min-height: 28px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -704,6 +706,13 @@ label.form-label-industrial {
 .nw-nav-quote-btn:hover {
   background: #d60505;
   color: #ffffff;
+}
+
+/* Keep nav labels on one line ("About us", "Get a quote"); tighten spacing on tablets */
+.nw-bar nav a { white-space: nowrap; }
+@media (max-width: 900px) {
+  .nw-bar-in { padding: 0 24px; }
+  .nw-bar nav { gap: 18px; }
 }
 
 @media (max-width: 640px) {
@@ -1009,8 +1018,16 @@ label.form-label-industrial {
 }
 .nw-card h3 { margin: 18px 0 8px; font: 800 1.35rem/1.15 var(--nw-display); font-stretch: 108%; letter-spacing: -0.015em; color: #111111; }
 .nw-card p { margin: 0 0 18px; color: #555555; flex: 1; }
-.nw-more { font: 700 .95rem var(--nw-display); text-underline-offset: 4px; text-decoration-thickness: 2px; color: var(--nw-red); }
+.nw-more { display: inline-block; padding: 4px 0; font: 700 .95rem var(--nw-display); text-underline-offset: 4px; text-decoration-thickness: 2px; color: var(--nw-red); }
 .nw-more:hover { color: #830000; text-decoration: underline; }
+
+/* Services grid: 3 → 2 → 1 columns so cards stay readable on smaller screens */
+@media (max-width: 900px) {
+  .nw-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .nw-cards { grid-template-columns: 1fr; }
+}
 
 /* ===== Facility Requirement Section (Above Footer) ===== */
 .facility-cta-section {
@@ -1786,6 +1803,13 @@ label.form-label-industrial {
   }
   .about-hero-bottom {
     margin-top: 32px;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Text spans the full width on phones, so darken the whole photo for readability */
+  .about-hero-overlay {
+    background: rgba(0, 0, 0, 0.82);
   }
 }
 

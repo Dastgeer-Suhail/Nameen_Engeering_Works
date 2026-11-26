@@ -12,6 +12,7 @@ import HydraulicPressDetail from './pages/HydraulicPressDetail'
 import HydraulicHoningDetail from './pages/HydraulicHoningDetail'
 import CrankshaftGrindingDetail from './pages/CrankshaftGrindingDetail'
 import RodBoringDetail from './pages/RodBoringDetail'
+import NotFound from './pages/NotFound'
 
 function App() {
   return (
@@ -30,6 +31,7 @@ function App() {
             <Route path="/products/hydraulic-honing" element={<HydraulicHoningDetail />} />
             <Route path="/products/crankshaft-grinding" element={<CrankshaftGrindingDetail />} />
             <Route path="/products/rod-boring" element={<RodBoringDetail />} />
+            <Route path="*" element={<NotFound />} />
           </Routes>
         </main>
         <Footer />

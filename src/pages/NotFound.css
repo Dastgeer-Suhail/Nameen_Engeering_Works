@@ -1,0 +1,129 @@
+/* ==========================================================================
+   404 — NOT FOUND (matches the site's dark hero style)
+   ========================================================================== */
+
+.nf {
+  position: relative;
+  overflow: hidden;
+  background: #000000;
+  color: #ffffff;
+  font-family: 'Inter', system-ui, sans-serif;
+  min-height: clamp(460px, 70vh, 720px);
+  display: flex;
+  align-items: center;
+}
+
+.nf-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.nf-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 70%;
+  display: block;
+}
+
+.nf-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.82);
+}
+
+.nf-inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 60px 32px;
+}
+
+.nf-code {
+  display: block;
+  font-size: clamp(4rem, 12vw, 7.5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: #E31B23;
+  text-shadow: 0 0 40px rgba(227, 27, 35, 0.35);
+  margin-bottom: 12px;
+}
+
+.nf-title {
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.nf-red {
+  color: #E31B23;
+}
+
+.nf-divider {
+  width: 48px;
+  height: 3px;
+  background: #E31B23;
+  border-radius: 2px;
+  margin: 18px 0 20px;
+}
+
+.nf-desc {
+  max-width: 480px;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.8);
+  margin: 0 0 28px;
+}
+
+.nf-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.nf-btn {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 12px 24px;
+  border-radius: 4px;
+  text-decoration: none;
+  transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.nf-btn--solid {
+  background: #BC0202;
+  color: #ffffff;
+}
+
+.nf-btn--solid:hover {
+  background: #9c0000;
+  color: #ffffff;
+  box-shadow: 0 0 18px rgba(188, 2, 2, 0.45);
+  transform: translateY(-2px);
+}
+
+.nf-btn--outline {
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  color: #ffffff;
+}
+
+.nf-btn--outline:hover {
+  border-color: #ffffff;
+  background: rgba(255, 255, 255, 0.07);
+  color: #ffffff;
+}
+
+@media (max-width: 640px) {
+  .nf-inner {
+    padding: 48px 20px;
+  }
+}
