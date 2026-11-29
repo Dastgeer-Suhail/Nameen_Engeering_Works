@@ -7,11 +7,12 @@ import Home from './pages/Home'
 import About from './pages/About'
 import Products from './pages/Products'
 import Contact from './pages/Contact'
-import HeadRefacerDetail from './pages/HeadRefacerDetail'
-import HydraulicPressDetail from './pages/HydraulicPressDetail'
-import HydraulicHoningDetail from './pages/HydraulicHoningDetail'
-import CrankshaftGrindingDetail from './pages/CrankshaftGrindingDetail'
-import RodBoringDetail from './pages/RodBoringDetail'
+import HeadRefacerDetail from './pages/products/HeadRefacerDetail'
+import HydraulicPressDetail from './pages/products/HydraulicPressDetail'
+import HydraulicHoningDetail from './pages/products/HydraulicHoningDetail'
+import CrankshaftGrindingDetail from './pages/products/CrankshaftGrindingDetail'
+import RodBoringDetail from './pages/products/RodBoringDetail'
+import CylinderBoringDetail from './pages/products/CylinderBoringDetail'
 import NotFound from './pages/NotFound'
 
 function App() {
@@ -31,7 +32,8 @@ function App() {
             <Route path="/products/hydraulic-honing" element={<HydraulicHoningDetail />} />
             <Route path="/products/crankshaft-grinding" element={<CrankshaftGrindingDetail />} />
             <Route path="/products/rod-boring" element={<RodBoringDetail />} />
-            <Route path="*" element={<NotFound />} />
+            <Route path="/products/cylinder-boring" element={<CylinderBoringDetail />} />
+            <Route path="*"element={<NotFound />} />
           </Routes>
         </main>
         <Footer />

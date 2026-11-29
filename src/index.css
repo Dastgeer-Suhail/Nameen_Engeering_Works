@@ -718,6 +718,8 @@ label.form-label-industrial {
 @media (max-width: 640px) {
   .nw-bar-in { padding: 10px 20px; flex-wrap: wrap; }
   .nw-bar nav { gap: 16px; flex-wrap: wrap; }
+  /* small screens: hide the header "Get a quote" button */
+  .nw-bar nav .nw-nav-quote-btn { display: none; }
 }
 
 /* ===== Home page ===== */
@@ -759,10 +761,11 @@ label.form-label-industrial {
   inset: 0;
   background: linear-gradient(
     90deg,
-    rgba(0, 0, 0, 0.82) 0%,
-    rgba(0, 0, 0, 0.6) 35%,
-    rgba(0, 0, 0, 0.18) 55%,
-    transparent 72%
+    rgba(0, 0, 0, 0.92) 0%,
+    rgba(0, 0, 0, 0.85) 30%,
+    rgba(0, 0, 0, 0.6) 45%,
+    rgba(0, 0, 0, 0.2) 62%,
+    transparent 78%
   );
 }
 .exact-hero-container {
@@ -779,7 +782,7 @@ label.form-label-industrial {
 }
 .exact-hero-copy {
   max-width: 480px;
-  padding-top: 20px;
+  padding-top: 0;
 }
 .exact-hero-badge {
   display: inline-block;
@@ -1021,12 +1024,21 @@ label.form-label-industrial {
 .nw-more { display: inline-block; padding: 4px 0; font: 700 .95rem var(--nw-display); text-underline-offset: 4px; text-decoration-thickness: 2px; color: var(--nw-red); }
 .nw-more:hover { color: #830000; text-decoration: underline; }
 
-/* Services grid: 3 → 2 → 1 columns so cards stay readable on smaller screens */
+/* Services grid: 3 → 2 → 1 cards per row so cards stay readable on smaller screens.
+   Five cards: built on half-card columns so the last, shorter row sits centred. */
+.nw-cards { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.nw-card { grid-column: span 2; }
+.nw-card:nth-child(4):nth-last-child(2) { grid-column: 2 / span 2; }
 @media (max-width: 900px) {
-  .nw-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nw-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .nw-card:nth-child(4):nth-last-child(2) { grid-column: span 2; }
+  .nw-card:last-child:nth-child(odd) { grid-column: 2 / span 2; }
 }
 @media (max-width: 560px) {
   .nw-cards { grid-template-columns: 1fr; }
+  .nw-card,
+  .nw-card:nth-child(4):nth-last-child(2),
+  .nw-card:last-child:nth-child(odd) { grid-column: auto; }
 }
 
 /* ===== Facility Requirement Section (Above Footer) ===== */
@@ -1333,9 +1345,9 @@ label.form-label-industrial {
   position: relative;
   z-index: 2;
   width: 100%;
-  max-width: 1280px;
+  max-width: 1440px;
   margin: 0 auto;
-  padding: 60px 32px 32px;
+  padding: 48px 48px 24px;
   min-height: 560px;
   display: flex;
   flex-direction: column;
@@ -1344,7 +1356,11 @@ label.form-label-industrial {
 
 .about-hero-copy {
   max-width: 500px;
-  padding-top: 10px;
+  padding: 0;
+}
+
+.about-hero-cta {
+  margin-top: 26px;
 }
 
 .about-badge {
@@ -1364,13 +1380,13 @@ label.form-label-industrial {
 
 .about-hero-title {
   font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: clamp(2.6rem, 5vw, 4rem);
+  font-size: clamp(2.4rem, 4vw, 3.4rem);
   font-weight: 800;
   line-height: 1.08;
   letter-spacing: -0.025em;
   color: #ffffff;
-  margin: 0;
-  text-transform: uppercase;
+  margin: 0 0 20px;
+  text-transform: none;
 }
 
 .about-hero-title-red {
@@ -1387,8 +1403,8 @@ label.form-label-industrial {
 }
 
 .about-hero-desc {
-  max-width: 490px;
-  margin: 0 0 24px;
+  max-width: 540px;
+  margin: 0;
 }
 
 .about-hero-lead {
@@ -1479,6 +1495,61 @@ label.form-label-industrial {
   height: 6px;
   background: #BC0202;
   border-radius: 1px;
+}
+
+/* About hero: key figures strip pinned to the bottom of the banner */
+.about-hero-stats {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  max-width: 760px;
+  background: rgba(8, 8, 10, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 2px solid #BC0202;
+  backdrop-filter: blur(4px);
+}
+
+.about-hero-stats li {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 22px;
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.about-hero-stats li:last-child {
+  border-right: none;
+}
+
+.about-hero-stat-value {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 1.8rem;
+  font-weight: 800;
+  line-height: 1;
+  color: #ffffff;
+}
+
+.about-hero-stat-label {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+@media (max-width: 640px) {
+  .about-hero-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .about-hero-stats li:nth-child(2) {
+    border-right: none;
+  }
+  .about-hero-stats li:nth-child(-n + 2) {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
 }
 
 /* --- Section 2: Story & Mission/Vision (Warm Off-White) --- */

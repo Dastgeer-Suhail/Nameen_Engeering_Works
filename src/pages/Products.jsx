@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import useImageRatio from '../hooks/useImageRatio'
 import './Products.css'
 
 const products = [
@@ -11,7 +12,7 @@ const products = [
     desc: 'Heavy-duty crankshaft grinding machine for precise grinding of crankshaft journals, pins, and bearing surfaces in automotive engines.',
     specs: ['WIDE BED DESIGN', 'PLC CONTROL'],
     image: '/images/crankshaft-cutout.png',
-    originalImage: '/images/grinderNewMachine.png',
+    originalImage: '/images/grinderNewMachine2.png',
     detailPath: '/products/crankshaft-grinding',
   },
   {
@@ -19,11 +20,11 @@ const products = [
     number: '01',
     badge: 'BEST SELLER',
     category: 'HEAD REFACER',
-    title: 'Head Refacer Machine',
+    title: 'Head Refacer',
     desc: 'Precision head refacing machine for resurfacing cylinder heads and engine blocks. Ensures perfect flatness and surface finish for optimal engine performance.',
     specs: ['MAGNETIC CHUCK', 'AUTO LUBRICATION'],
     image: '/images/head-refacer-cutout.png',
-    originalImage: '/images/headreFacer.png',
+    originalImage: '/images/headreFacer2.png',
     detailPath: '/products/head-refacer',
   },
   {
@@ -31,11 +32,13 @@ const products = [
     number: '02',
     badge: 'POPULAR',
     category: 'HONING',
-    title: 'Hydraulic Honing Machine',
+    title: 'Hydraulic Honing',
     desc: 'Vertical hydraulic honing machine for precision honing of engine cylinders and bores. Achieves superior surface finish and perfect roundness with digital readout.',
     specs: ['DIGITAL READOUT', 'VERTICAL HYDRAULIC'],
     image: '/images/honing-cutout.png',
-    originalImage: '/images/boring_machine.png',
+    originalImage: '/images/hydrolic_honning_machine.png',
+    // 16:9 photo in a 2:1 card: frame the crop to keep the tall machine (spindle tips to feet) in view
+    imagePosition: 'center 15%',
     detailPath: '/products/hydraulic-honing',
   },
   {
@@ -55,12 +58,25 @@ const products = [
     number: '04',
     badge: 'HEAVY DUTY',
     category: 'ROD BORING',
-    title: 'Rod Boring Machine',
+    title: 'Rod Boring',
     desc: 'Precision rod boring machine for reboring connecting rods to exact tolerances. Essential for engine reconditioning workshops and automotive repair centers.',
     specs: ['DUAL SPINDLE', 'COOLANT SYSTEM'],
     image: '/images/rod-boring-cutout.png',
     originalImage: '/images/rod_boring.png',
     detailPath: '/products/rod-boring',
+  },
+  {
+    id: 6,
+    number: '06',
+    badge: 'NEW',
+    category: 'BORING',
+    title: 'Cylinder Boring',
+    desc: 'Boring diameter range 30 to 200 mm, maximum boring length 500 mm and stepless spindle speeds from 160 to 580 RPM.',
+    specs: ['30–200 MM BORING', 'STEPLESS SPINDLE SPEED'],
+    originalImage: '/images/cylinder_boring_machine.png',
+    // 16:9 photo in a 2:1 card: keep the motor on top of the column in view
+    imagePosition: 'center 15%',
+    detailPath: '/products/cylinder-boring',
   },
 ]
 
@@ -71,24 +87,26 @@ const CTA_STEPS = [
 ]
 
 export default function Products() {
+  const [heroRatio, onHeroLoad] = useImageRatio(16 / 9)
   return (
     <div className="products-page-wrapper">
 
       {/* ── HERO ─────────────────────────────────────── */}
       <section className="products-hero-section">
-        <div className="products-hero-stage">
+        <div className="products-hero-stage hero-fit" style={heroRatio}>
           {/* Background machine image */}
-          <div className="products-hero-bg">
+          <div className="products-hero-bg hero-fit-bg">
             <img
               src="/images/pro_back.png"
               alt="Naeem Engineering Works precision machinery"
               className="products-hero-img"
+              onLoad={onHeroLoad}
             />
-            <div className="products-hero-overlay" />
+            <div className="products-hero-overlay hero-fit-overlay" />
           </div>
 
           {/* Foreground copy */}
-          <div className="products-hero-container">
+          <div className="products-hero-container hero-fit-content">
             <div className="products-hero-copy">
               <span className="products-hero-badge">WHAT WE OFFER</span>
               <h1 className="products-hero-title">
@@ -164,6 +182,7 @@ export default function Products() {
                     <img
                       src={p.originalImage || p.image}
                       alt={p.title}
+                      style={p.imagePosition ? { objectPosition: p.imagePosition } : undefined}
                       onError={(e) => {
                         if (p.originalImage && e.currentTarget.src !== p.originalImage) {
                           e.currentTarget.src = p.originalImage
@@ -180,7 +199,10 @@ export default function Products() {
 
                 {/* Info body */}
                 <div className="product-card-info">
-                  <h2 className="product-card-title">{p.title}</h2>
+                  <h2 className="product-card-title">
+                    {/* Stretched over the whole card (see .product-card-link), so clicking anywhere opens the specs page */}
+                    <Link to={p.detailPath || '/contact'} className="product-card-link">{p.title}</Link>
+                  </h2>
                   <p className="product-card-desc">{p.desc}</p>
 
                   <div className="product-card-specs">

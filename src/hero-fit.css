@@ -1,0 +1,61 @@
+/* ==========================================================================
+   HERO FIT — keeps banner photos fully visible on every screen size.
+   Used by every page banner: the stage gets .hero-fit (+ --hero-ratio from
+   useImageRatio), and its parts get .hero-fit-bg / .hero-fit-overlay /
+   .hero-fit-content. Loaded after page CSS so these rules take priority.
+   ========================================================================== */
+
+/* ── Laptop / desktop: banner takes the photo's own shape ── */
+.hero-fit {
+  display: flex;
+  align-items: stretch;
+  /* height = width ÷ photo ratio, so the photo is shown whole.
+     If the text needs more room the banner grows (cropping only the overflow). */
+  aspect-ratio: var(--hero-ratio, 16 / 9);
+  min-height: auto; /* lets the banner grow if its text is taller than the photo */
+  height: auto;
+}
+
+.hero-fit .hero-fit-content {
+  width: 100%;
+  min-height: min-content; /* never shorter than its text, so the banner grows instead of clipping */
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start; /* text starts near the top of the photo */
+  padding-top: 32px;
+}
+
+/* Home & About also have a bottom strip (stats / badges) that stays pinned to the bottom */
+.hero-fit .exact-hero-container.hero-fit-content,
+.hero-fit .about-hero-container.hero-fit-content {
+  justify-content: space-between;
+}
+
+/* ── Phones / small tablets: full photo on top, text underneath ── */
+@media (max-width: 900px) {
+  .hero-fit {
+    display: block;
+    aspect-ratio: auto;
+  }
+
+  .hero-fit .hero-fit-bg {
+    position: relative;
+    inset: auto;
+    height: auto;
+  }
+
+  .hero-fit .hero-fit-bg img {
+    height: auto;
+    object-fit: contain;
+  }
+
+  /* fade the bottom of the photo into the black text area */
+  .hero-fit .hero-fit-overlay {
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.9) 100%);
+  }
+
+  .hero-fit .hero-fit-content {
+    min-height: 0;
+    padding-top: 24px;
+  }
+}

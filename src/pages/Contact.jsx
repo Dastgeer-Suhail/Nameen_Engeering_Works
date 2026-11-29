@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import useImageRatio from '../hooks/useImageRatio'
 import { FaMapMarkerAlt, FaPhoneAlt, FaEnvelope, FaClock, FaCheckCircle, FaWhatsapp, FaArrowRight } from 'react-icons/fa'
 import { ADDRESS, EMAIL, MAPS_URL, MAPS_EMBED_URL } from '../data/company'
 import './Contact.css'
@@ -24,6 +25,7 @@ const SUBJECTS = ['Request for Quotation', 'Product Inquiry', 'Technical Support
 const EMPTY_FORM = { name: '', phone: '', company: '', subject: '', message: '' }
 
 export default function Contact() {
+  const [heroRatio, onHeroLoad] = useImageRatio(16 / 9)
   const [form, setForm] = useState(EMPTY_FORM)
   const [submitted, setSubmitted] = useState(false)
 
@@ -61,13 +63,13 @@ export default function Contact() {
   return (
     <div className="ct-page">
       {/* ── HERO ─────────────────────────────────────── */}
-      <section className="ct-hero">
-        <div className="ct-hero-bg" aria-hidden="true">
-          <img src="/images/products_background.png" alt="" className="ct-hero-img" />
-          <div className="ct-hero-overlay" />
+      <section className="ct-hero hero-fit" style={heroRatio}>
+        <div className="ct-hero-bg hero-fit-bg" aria-hidden="true">
+          <img src="/images/pro_back.png" alt="" className="ct-hero-img" onLoad={onHeroLoad} />
+          <div className="ct-hero-overlay hero-fit-overlay" />
         </div>
 
-        <div className="ct-hero-container">
+        <div className="ct-hero-container hero-fit-content">
          
 
           <div className="ct-hero-copy">

@@ -1,16 +1,17 @@
-import ProductDetail from '../components/ProductDetail'
+import ProductDetail from '../../components/ProductDetail'
 
 const specs = [
   'Automatic Single & Double Action',
   'Automatic Table Lift Break Motor',
-  'Non Leakage System Chain Wheel Inside Tank',
-  'Max Power Hydraulic Motor 900 RPM',
-  'Power Screw 2 B.S.W',
+  'Non Leakage System',
+  'Max Power Hydraulic',
+  'Power Screw',
+  'Super Power Machine'
 ]
 
 const workingCapacity = [
-  { label: 'Model', value: 'HPR 10-100 Ton' },
-  { label: 'Capacity', value: '10 – 100 Ton' },
+  { label: 'Model', value: 'HP-100' },
+  { label: 'Capacity', value: '30 – 100 Ton' },
 ]
 
 const product = {

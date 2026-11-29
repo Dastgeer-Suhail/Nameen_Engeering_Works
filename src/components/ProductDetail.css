@@ -39,10 +39,10 @@
   inset: 0;
   background: linear-gradient(
     90deg,
-    rgba(0, 0, 0, 0.96) 0%,
-    rgba(0, 0, 0, 0.88) 40%,
-    rgba(0, 0, 0, 0.5) 65%,
-    rgba(0, 0, 0, 0.3) 100%
+    rgba(0, 0, 0, 0.72) 0%,
+    rgba(0, 0, 0, 0.5) 35%,
+    rgba(0, 0, 0, 0.15) 65%,
+    rgba(0, 0, 0, 0) 100%
   );
 }
 
@@ -56,7 +56,7 @@
   min-height: clamp(460px, 45vw, 720px);
   display: flex;
   flex-direction: column;
-  gap: 48px;
+  gap: 20px;
 }
 
 .pd-breadcrumb {
@@ -89,7 +89,7 @@
 
 .pd-hero-copy {
   max-width: 600px;
-  margin: auto 0; /* centre the text vertically in the taller banner */
+  margin: 0;
 }
 
 .pd-hero-badges {
@@ -126,6 +126,7 @@
   text-transform: uppercase;
   color: #ffffff;
   margin: 0;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.6);
 }
 
 .pd-hero-title .pd-red {
@@ -143,8 +144,9 @@
 .pd-hero-desc {
   font-size: 1rem;
   line-height: 1.7;
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(255, 255, 255, 0.9);
   margin: 0;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.7);
 }
 
 /* ── MAIN DETAILS ─────────────────────────────────────────────────────────── */
@@ -173,6 +175,22 @@
   padding: 7px 14px;
   border-radius: 3px;
   margin-bottom: 16px;
+}
+
+/* Badges + machine name on the light details section: dark text so it reads clearly */
+.pd-main .pd-badge--outline {
+  background: #ffffff;
+  color: #111111;
+  border: 1px solid rgba(0, 0, 0, 0.25);
+}
+
+.pd-main .pd-hero-title {
+  color: #111111;
+  text-shadow: none;
+}
+
+.pd-main .pd-hero-title .pd-red {
+  text-shadow: none;
 }
 
 .pd-name {
@@ -250,6 +268,11 @@
   display: grid;
   grid-template-columns: 1fr;
   gap: 12px;
+}
+
+/* lists without the note line above them */
+.pd-spec-list--spaced {
+  margin-top: 18px;
 }
 
 .pd-spec-item {

@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
+import useImageRatio from "../hooks/useImageRatio";
 import {
   LuGauge as Gauge,
-  LuAnvil as Anvil,
   LuPackage as Package,
   LuHardHat as HardHat,
   LuDraftingCompass as DraftingCompass,
@@ -19,12 +19,6 @@ const SERVICES = [
     desc: "Industrial machines engineered for maximum output and durability.",
     cap: "Hydraulic press, front view",
     Icon: Gauge,
-  },
-  {
-    name: "Steel fabrication",
-    desc: "Structural and industrial components fabricated to CNC-grade accuracy.",
-    cap: "I-beam cross-section",
-    Icon: Anvil,
   },
   {
     name: "Equipment supply",
@@ -53,23 +47,25 @@ const SERVICES = [
 ];
 
 export default function Home() {
+  const [heroRatio, onHeroLoad] = useImageRatio(2);
   return (
     <main className="nw nw-home">
       {/* ---------------- Exact Hero Banner ---------------- */}
       <section className="exact-hero">
-        <div className="exact-hero-stage">
+        <div className="exact-hero-stage hero-fit" style={heroRatio}>
           {/* Background machine canvas */}
-          <div className="exact-hero-bg">
+          <div className="exact-hero-bg hero-fit-bg">
             <img
-              src="/images/grinderNewMachine.png"
+              src="/images/grinderNewMachine2.png"
               alt="Naeem Engineering Works - Industrial Machinery"
               className="exact-hero-img"
+              onLoad={onHeroLoad}
             />
-            <div className="exact-hero-overlay" />
+            <div className="exact-hero-overlay hero-fit-overlay" />
           </div>
 
           {/* Foreground content container */}
-          <div className="exact-hero-container">
+          <div className="exact-hero-container hero-fit-content">
             <div className="exact-hero-copy">
               <div className="exact-hero-badge">EST. 2000 </div>
               <h1 className="exact-hero-title">
@@ -79,7 +75,7 @@ export default function Home() {
                 <span className="exact-hero-title-red">industrial<br />machinery.</span>
               </h1>
               <p className="exact-hero-desc">
-                Naeem Engineering Works has delivered heavy machinery, steel fabrication and complete plant installations for automobile and manufacturing clients since 2000.
+                Naeem Engineering Works has delivered heavy machinery and complete plant installations for automobile and manufacturing clients since 2000.
               </p>
               <div className="exact-hero-cta">
                 <Link to="/products" className="exact-btn-solid">See our products</Link>
@@ -207,7 +203,7 @@ export default function Home() {
                 <div className="facility-machine-card">
                   <div className="facility-image-wrap">
                     <img
-                      src="/images/headreFacer.png"
+                      src="/images/headreFacer2.png"
                       alt="NEW Precision Auto Machinery"
                       className="facility-machine-img"
                     />

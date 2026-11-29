@@ -60,6 +60,13 @@
   justify-content: center;
 }
 
+/* Contact banner is shorter than the full photo (~23% less height on laptop/desktop) */
+@media (min-width: 901px) {
+  .ct-hero.hero-fit {
+    aspect-ratio: calc(var(--hero-ratio, 16 / 9) * 1.3);
+  }
+}
+
 .ct-breadcrumb {
   display: flex;
   align-items: center;

@@ -1,10 +1,10 @@
-import ProductDetail from '../components/ProductDetail'
+import ProductDetail from '../../components/ProductDetail'
 
 const specs = [
   'With Extra Power and Working Capacity Based on International Standard',
   'Single and Double Cylinder',
   'Hydraulic Feed System',
-  'Digital Readout for Precision Measurement',
+  // 'Digital Readout for Precision Measurement',
   'Adjustable Honing Head for Multiple Bore Sizes',
   'Variable Speed Control',
 ]
@@ -19,12 +19,12 @@ const workingCapacity = [
 const product = {
   category: 'Honing',
   tag: 'Popular',
-  title: { lead: 'HYDRAULIC', red: 'HONING', tail: 'MACHINE' },
-  breadcrumb: 'Hydraulic Honing Machine',
+  title: { lead: 'HYDRAULIC', red: 'HONING', tail: '' },
+  breadcrumb: 'Hydraulic Honing',
   heroDesc: 'Vertical hydraulic honing machine with extra power for precision honing of engine cylinders and bores. Built to international standards with single and double cylinder options.',
-  name: 'Hydraulic Honing Machine',
+  name: 'Hydraulic Honing',
   desc: 'Vertical hydraulic honing machine for precision honing of engine cylinders and bores. Achieves superior surface finish and perfect roundness with digital readout. Available in single and double cylinder configurations — all built to international standards.',
-  image: '/images/boring_machine.png',
+  image: '/images/hydrolic_honning_machine.png',
   specs,
   workingCapacity,
 }

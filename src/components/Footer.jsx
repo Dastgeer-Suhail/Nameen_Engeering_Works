@@ -22,6 +22,7 @@ const MACHINERY_LINKS = [
   { label: "Hydraulic Honing", to: "/products/hydraulic-honing" },
   { label: "Rod Boring", to: "/products/rod-boring" },
   { label: "Hydraulic Press", to: "/products/hydraulic-press" },
+  { label: "Cylinder Boring", to: "/products/cylinder-boring" },
 ];
 
 const SOCIALS = [

@@ -1,15 +1,17 @@
 import { Link } from 'react-router-dom'
+import useImageRatio from '../hooks/useImageRatio'
 import './NotFound.css'
 
 export default function NotFound() {
+  const [heroRatio, onHeroLoad] = useImageRatio(16 / 9)
   return (
-    <section className="nf">
-      <div className="nf-bg" aria-hidden="true">
-        <img src="/images/products_background.png" alt="" />
-        <div className="nf-overlay" />
+    <section className="nf hero-fit" style={heroRatio}>
+      <div className="nf-bg hero-fit-bg" aria-hidden="true">
+        <img src="/images/products_background.png" alt="" onLoad={onHeroLoad} />
+        <div className="nf-overlay hero-fit-overlay" />
       </div>
 
-      <div className="nf-inner">
+      <div className="nf-inner hero-fit-content">
         <span className="nf-code">404</span>
         <h1 className="nf-title">
           Page <span className="nf-red">not found</span>

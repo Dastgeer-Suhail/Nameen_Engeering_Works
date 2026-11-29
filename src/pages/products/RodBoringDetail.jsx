@@ -1,12 +1,12 @@
-import ProductDetail from '../components/ProductDetail'
+import ProductDetail from '../../components/ProductDetail'
 
 const specs = [
   'Lowest Cut Range of Wheel 0.002" per Round',
-  'Rod Through Gauge with Dial Indicator',
+  'Connecting Rod Through Gauge with Dial Indicator',
   'Same Line of Both Heads for Grinding & Tool Cut',
   'Micrometer Gauge for Tool Adjusting',
   'Grinding Wheels Spare Quantity: 6',
-  'First Time in Pakistan — Combined Boring & Grinding System',
+  // 'First Time in Pakistan — Combined Boring & Grinding System',
 ]
 
 const workingCapacity = [
@@ -23,10 +23,10 @@ const workingCapacity = [
 const product = {
   category: 'Rod Boring',
   tag: 'Heavy Duty',
-  title: { lead: 'ROD', red: 'BORING', tail: 'MACHINE' },
-  breadcrumb: 'Rod Boring Machine',
+  title: { lead: 'ROD', red: 'BORING', tail: '' },
+  breadcrumb: 'Rod Boring',
   heroDesc: 'Precision rod boring machine for reboring connecting rods to exact tolerances. First time in Pakistan — a combined boring & grinding system for automotive engine reconditioning workshops.',
-  name: 'Rod Boring Machine',
+  name: 'Rod Boring',
   desc: 'Precision rod boring machine for reboring connecting rods to exact tolerances. Essential for engine reconditioning workshops — featuring a dual spindle setup, variable speed control, coolant system, and a precision chuck. Built to exceed international standards.',
   highlight: 'First Time in Pakistan — Combined Boring & Grinding',
   image: '/images/rod_boring.png',

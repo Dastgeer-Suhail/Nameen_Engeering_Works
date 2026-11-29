@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom';
+import useImageRatio from '../hooks/useImageRatio';
 import {
   FaCheck,
   FaAward,
@@ -9,38 +11,49 @@ import {
 } from 'react-icons/fa';
 
 export default function About() {
+  const [heroRatio, onHeroLoad] = useImageRatio(2);
   return (
     <div className="about-page-wrapper">
       {/* ---------------- Exact About Hero Banner ---------------- */}
       <section className="about-hero-section">
-        <div className="about-hero-stage">
+        <div className="about-hero-stage hero-fit" style={heroRatio}>
           {/* Background machine canvas */}
-          <div className="about-hero-bg">
+          <div className="about-hero-bg hero-fit-bg">
             <img
-              src="/images/boring_machine.png"
+              src="/images/cylinder_boring_machine.png"
               alt="Naeem Engineering Works - Industrial Machinery"
               className="about-hero-img"
+              onLoad={onHeroLoad}
             />
-            <div className="about-hero-overlay" />
+            <div className="about-hero-overlay hero-fit-overlay" />
           </div>
 
           {/* Foreground content container */}
-          <div className="about-hero-container">
+          <div className="about-hero-container hero-fit-content">
+            
+
             <div className="about-hero-copy">
               <span className="about-badge">WHO WE ARE</span>
               <h1 className="about-hero-title">
-                OUR <span className="about-hero-title-red">LEGACY</span>
+                Our<br />
+                <span className="about-hero-title-red">Legacy.</span>
               </h1>
-              <div className="about-hero-divider" />
               <div className="about-hero-desc">
                 <p className="about-hero-lead">
                   For more than <strong>25 years</strong>, Naeem Engineering Works has delivered reliable industrial solutions for Pakistan&apos;s leading industries and global markets.
                 </p>
                 <p className="about-hero-sub">
-                  We design, build, supply and install precision machinery, fabricated steel and complete plant systems, backed by a team of <strong>20+ engineers and technicians</strong> and trusted by clients in <strong>15 countries</strong>.
+                  We design, build, supply and install precision machinery and complete plant systems, backed by a team of <strong>20+ engineers and technicians</strong> and trusted by clients in <strong>15 countries</strong>.
                 </p>
               </div>
+              <div className="exact-hero-cta about-hero-cta">
+                <Link to="/products" className="exact-btn-solid">See our products</Link>
+                <Link to="/contact" className="exact-btn-outline">Request a quote</Link>
+              </div>
             </div>
+
+            {/* Key figures strip */}
+       
 
             {/* Bottom-right machine badge */}
             {/* <div className="about-hero-bottom">
@@ -75,7 +88,7 @@ export default function About() {
 
                 With every project, we strive to turn challenges into opportunities and ideas into lasting industrial solutions.              </p>
               <p className="about-story-text">
-                Today, our team of 20+ skilled engineers and technicians delivers precision machinery, fabricated steel, and advanced industrial solutions to clients across 15 countries.              </p>
+                Today, our team of 20+ skilled engineers and technicians delivers precision machinery and advanced industrial solutions to clients across 15 countries.              </p>
 
               <div className="about-checklist">
                 <div className="about-check-item">

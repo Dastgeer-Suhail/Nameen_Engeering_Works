@@ -76,6 +76,13 @@
   justify-content: center;
 }
 
+/* Products banner is shorter than the full photo (~23% less height on laptop/desktop), same as Contact */
+@media (min-width: 901px) {
+  .products-hero-stage.hero-fit {
+    aspect-ratio: calc(var(--hero-ratio, 16 / 9) * 1.3);
+  }
+}
+
 .products-hero-copy {
   max-width: 520px;
   padding-top: 10px;
@@ -333,7 +340,8 @@
 
 /* Card image area */
 .product-card-media {
-  height: 230px;
+  /* Match the machine photos' 2:1 shape so the whole machine shows at every card width */
+  aspect-ratio: 2 / 1;
   background: #F0F0EC;
   position: relative;
   overflow: hidden;
@@ -410,6 +418,33 @@
   letter-spacing: -0.01em;
 }
 
+/* Whole-card link: the title link's ::after covers the entire card */
+.product-card-link {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.product-card-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 4; /* above the image and its category label */
+}
+
+.product-card:hover .product-card-link {
+  color: #BC0202;
+}
+
+.product-card-link:focus-visible {
+  outline: none;
+}
+
+.product-card:has(.product-card-link:focus-visible) {
+  outline: 2px solid #BC0202;
+  outline-offset: 3px;
+}
+
 .product-card-desc {
   font-family: 'Inter', system-ui, sans-serif;
   font-size: 0.83rem;
@@ -443,6 +478,8 @@
 
 /* Action buttons */
 .product-card-actions {
+  position: relative;
+  z-index: 5; /* buttons stay clickable above the whole-card link */
   display: flex;
   align-items: stretch;
   gap: 8px;
