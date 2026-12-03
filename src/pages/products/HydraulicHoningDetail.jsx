@@ -1,7 +1,7 @@
 import ProductDetail from '../../components/ProductDetail'
 
 const specs = [
-  'With Extra Power and Working Capacity Based on International Standard',
+  // 'With Extra Power and Working Capacity Based on International Standard',
   'Single and Double Cylinder',
   'Hydraulic Feed System',
   // 'Digital Readout for Precision Measurement',
@@ -12,8 +12,8 @@ const specs = [
 const workingCapacity = [
   { label: 'Cylinder Type', value: 'Single & Double Cylinder' },
   { label: 'Feed System', value: 'Hydraulic Feed' },
-  { label: 'Standard', value: 'International Standard' },
-  { label: 'Power Rating', value: 'Extra Power Configuration' },
+  // { label: 'Standard', value: 'International Standard' },
+  // { label: 'Power Rating', value: 'Extra Power Configuration' },
 ]
 
 const product = {

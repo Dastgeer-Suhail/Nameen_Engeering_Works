@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom'
-import useImageRatio from '../hooks/useImageRatio'
-import { FaCheck, FaCog, FaRulerCombined, FaTools } from 'react-icons/fa'
+import { FaCheck, FaChevronDown, FaRulerCombined } from 'react-icons/fa'
 import './ProductDetail.css'
 
 /**
@@ -8,7 +7,6 @@ import './ProductDetail.css'
  * Each page passes its own content; the design lives here and in ProductDetail.css.
  */
 export default function ProductDetail({ product }) {
-  const [heroRatio, onHeroLoad] = useImageRatio(2)
   const {
     category,
     tag,
@@ -24,14 +22,9 @@ export default function ProductDetail({ product }) {
 
   return (
     <div className="pd-page">
-      {/* ── HERO ─────────────────────────────────────── */}
-      <section className="pd-hero hero-fit" style={heroRatio}>
-        <div className="pd-hero-bg hero-fit-bg" aria-hidden="true">
-          <img src={image} alt="" className="pd-hero-img" onLoad={onHeroLoad} />
-          <div className="pd-hero-overlay hero-fit-overlay" />
-        </div>
-
-        <div className="pd-hero-container hero-fit-content">
+      {/* ── DETAILS ──────────────────────────────────── */}
+      <section className="pd-main">
+        <div className="pd-main-grid">
           <nav className="pd-breadcrumb" aria-label="Breadcrumb">
             <Link to="/">Home</Link>
             <span aria-hidden="true">›</span>
@@ -40,15 +33,18 @@ export default function ProductDetail({ product }) {
             <span className="pd-breadcrumb-current">{breadcrumb}</span>
           </nav>
         </div>
-      </section>
+        <div className="pd-main-grid pd-layout">
+          {/* Left: photo card */}
+          <div className="pd-media">
+            <div className="pd-media-main">
+              <img src={image} alt={breadcrumb} />
+            </div>
+          </div>
 
-      {/* ── DETAILS ──────────────────────────────────── */}
-      <section className="pd-main">
-        <div className="pd-main-grid">
+          {/* Right: name, description, specs, actions, capacity */}
           <div className="pd-info-col">
             {highlight && <div className="pd-highlight">★ {highlight}</div>}
 
-            {/* Badges + machine name (same design that used to sit on the banner) */}
             <div className="pd-hero-badges">
               <span className="pd-badge pd-badge--outline">{category}</span>
               <span className="pd-badge">{tag}</span>
@@ -57,62 +53,79 @@ export default function ProductDetail({ product }) {
               {title.lead} <span className="pd-red">{title.red}</span>
               {title.tail ? ` ${title.tail}` : ''}
             </h1>
-            <div className="pd-hero-divider" />
-            <p className="pd-desc">{desc}</p>
 
-            <div className="pd-blocks">
-              {/* Specifications */}
-              {specs && (
-                <div className="pd-block">
-                  <div className="pd-block-head">
-                    <span className="pd-block-icon"><FaCog /></span>
-                    <h3 className="pd-block-title">Specifications</h3>
-                  </div>
-                  <p className="pd-block-note">★ All Based on International Standard</p>
-                  <ul className="pd-spec-list">
-                    {specs.map((spec) => (
-                      <li key={spec} className="pd-spec-item">
-                        <span className="pd-spec-check"><FaCheck /></span>
-                        <span>{spec}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
+            <details className="pd-panel" open>
+              <summary className="pd-panel-head">
+                <span>Description</span>
+                <FaChevronDown className="pd-panel-chevron" aria-hidden="true" />
+              </summary>
+              <p className="pd-panel-text">{desc}</p>
+            </details>
 
-              {/* Working capacity */}
-              <div className="pd-block">
-                <div className="pd-block-head">
-                  <span className="pd-block-icon"><FaRulerCombined /></span>
-                  <h3 className="pd-block-title">Working Capacity</h3>
-                </div>
-                <dl className="pd-capacity">
-                  {workingCapacity.map((item) => (
-                    <div key={item.label} className="pd-capacity-row">
+            {specs && (
+              <div className="pd-chips-block">
+                <h3 className="pd-chips-title">Specifications</h3>
+                <ul className="pd-chips">
+                  {specs.map((spec) => (
+                    <li key={spec} className="pd-chip">{spec}</li>
+                  ))}
+                </ul>
+                <p className="pd-chips-note">★ All based on international standard</p>
+              </div>
+            )}
+
+            {workingCapacity?.length > 0 && (
+            <details className="pd-panel" open>
+              <summary className="pd-panel-head">
+                <span>Working Capacity</span>
+                <FaChevronDown className="pd-panel-chevron" aria-hidden="true" />
+              </summary>
+              <dl className="pd-cap-grid">
+                {workingCapacity.map((item) => (
+                  <div key={item.label} className="pd-cap-item">
+                    <span className="pd-cap-icon" aria-hidden="true"><FaRulerCombined /></span>
+                    <div>
                       <dt>{item.label}</dt>
                       <dd>{item.value}</dd>
                     </div>
-                  ))}
-                </dl>
-              </div>
-
-              {/* Optional extra lists (e.g. standard / extra equipment) */}
-              {lists.map((list) => (
-                <div key={list.title} className="pd-block">
-                  <div className="pd-block-head">
-                    <span className="pd-block-icon"><FaTools /></span>
-                    <h3 className="pd-block-title">{list.title}</h3>
                   </div>
-                  <ul className="pd-spec-list pd-spec-list--spaced">
+                ))}
+              </dl>
+            </details>
+            )}
+
+            {/* Optional extra lists (e.g. models, accessories) — always visible.
+                variant 'tiles' shows a grid of model tiles; default is a checklist. */}
+            {lists.map((list) => (
+              <section key={list.title} className="pd-list-card">
+                <h3 className="pd-list-title">{list.title}</h3>
+                {list.variant === 'tiles' ? (
+                  <ul className="pd-tiles">
+                    {list.items.map((item) => {
+                      const [, code, note] = item.match(/^(.*?)\s*(?:\((.*)\))?$/)
+                      return (
+                        <li key={item} className="pd-tile">
+                          <span className="pd-tile-code">{code}</span>
+                          {note && <span className="pd-tile-note">{note}</span>}
+                        </li>
+                      )
+                    })}
+                  </ul>
+                ) : (
+                  <ul className="pd-checklist">
                     {list.items.map((item) => (
-                      <li key={item} className="pd-spec-item">
-                        <span className="pd-spec-check"><FaCheck /></span>
-                        <span>{item}</span>
+                      <li key={item}>
+                        <span className="pd-check" aria-hidden="true"><FaCheck /></span>
+                        {item}
                       </li>
                     ))}
                   </ul>
-                </div>
-              ))}
+                )}
+              </section>
+            ))}
+
+            <div className="pd-actions">
+              <Link to="/contact" className="pd-action pd-action--solid">Request a Quote</Link>
             </div>
           </div>
         </div>

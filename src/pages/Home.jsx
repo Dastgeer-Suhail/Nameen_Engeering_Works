@@ -75,7 +75,7 @@ export default function Home() {
                 <span className="exact-hero-title-red">industrial<br />machinery.</span>
               </h1>
               <p className="exact-hero-desc">
-                Naeem Engineering Works has delivered heavy machinery and complete plant installations for automobile and manufacturing clients since 2000.
+                Since 2000, Naeem Engineering Works has been manufacturing high-performance, heavy-duty engine reconditioning machinery. From crankshaft grinders to cylinder boring machines, we deliver precision-engineered solutions designed to meet the demanding needs of automotive workshops and industrial applications.
               </p>
               <div className="exact-hero-cta">
                 <Link to="/products" className="exact-btn-solid">See our products</Link>

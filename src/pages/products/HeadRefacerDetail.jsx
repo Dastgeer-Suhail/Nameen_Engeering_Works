@@ -15,11 +15,21 @@ const workingCapacity = [
   { label: 'Max Distance (Chuck to Slide)', value: '24"' },
   { label: 'Maximum Width of Face', value: '15"' },
   { label: 'Max Cut per Round of Wheel', value: '0.007"' },
-  { label: 'Gear Motor RPM', value: '900 RPM' },
+  // { label: 'Gear Motor RPM', value: '900 RPM' },
   { label: 'Tool Face RPM', value: '100 to 350 RPM' },
 ]
-//Model:HR_40
-//Accessories: v type head refacing attachment
+
+const lists = [
+  {
+    title: 'Available Models',
+    variant: 'tiles',
+    items: ['HR-40'],
+  },
+  {
+    title: 'Accessories',
+    items: ['V-Type Head Refacing Attachment'],
+  },
+]
 
 const product = {
   category: 'Head Refacer',
@@ -32,6 +42,7 @@ const product = {
   image: '/images/headreFacer2.png',
   specs,
   workingCapacity,
+  lists,
 }
 
 export default function HeadRefacerDetail() {
